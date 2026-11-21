@@ -69,8 +69,8 @@ body.obr-refresh #mapValidacao { border-color: var(--border); background: #0b110
 }
 @media (max-width: 720px) {
   body.obr-refresh { display: flex; flex-direction: column; min-height: 100vh; overflow: auto; }
-  body.obr-refresh > header { align-items: flex-start; flex-direction: column; gap: 10px; padding: 14px 18px; }
-  body.obr-refresh > header nav { flex-wrap: wrap; }
+  body.obr-refresh > header { flex-shrink: 0; align-items: flex-start; flex-flow: column nowrap; gap: 10px; padding: 14px 18px; }
+  body.obr-refresh > header nav { max-width: 100%; flex-wrap: wrap; }
   body.obr-refresh .workspace { display: flex; flex-direction: column; }
   body.obr-refresh .workspace > aside { overflow: visible; border-right: 0; border-bottom: 1px solid var(--border); }
   body.obr-refresh .workspace > aside.aside-right { border-left: 0; }

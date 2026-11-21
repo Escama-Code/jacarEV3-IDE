@@ -1,4 +1,4 @@
-"""Lê array OBR 1–3 + US 4 — mapa: treino / padrao."""
+"""Lê os sensores de cor nas portas 1 a 3 e o ultrassônico na porta 4 — mapa: treino / padrao."""
 import time
 from jacarev3 import RoboEV3, protocolo as p
 

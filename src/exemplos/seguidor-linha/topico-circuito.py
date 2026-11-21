@@ -1,4 +1,4 @@
-"""Seguidor com array 3 sensores (1=esq, 3=dir) — OBR.
+"""Seguidor com três sensores de cor (1=esq, 3=dir) — OBR.
 
 erro = esq - dir: se a direita vê mais preto (valor menor), erro positivo → corrige.
 """

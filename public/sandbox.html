@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>jacarEV3 IDE — Sandbox</title>
+<title>jacarEV3 IDE — Laboratório Livre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -103,11 +103,11 @@
       </button>
 <button type="button" class="modo-card" data-modo="sandbox">
         <span class="modo-icon">🧪</span>
-        <span class="modo-titulo">Sandbox</span>
-        <span class="modo-desc">Editor livre, simulador 2D/3D e teleop</span>
+        <span class="modo-titulo">Laboratório Livre</span>
+        <span class="modo-desc">Editor livre, simulador 2D/3D e controle manual</span>
       </button>
     </div>
-    <p class="tela-inicio-rodape">jacarev3 · simulação EV3 no browser</p>
+    <p class="tela-inicio-rodape">jacarev3 · simulação EV3 no navegador</p>
   </div>
 </div>
 
@@ -122,7 +122,7 @@
       </div>
       <div class="lobby-header-actions">
         <span id="campXp" class="camp-xp">0 XP</span>
-        <button type="button" id="campSandbox" class="camp-btn-sec">Sandbox</button>
+        <button type="button" id="campSandbox" class="camp-btn-sec">Laboratório Livre</button>
         <button type="button" id="campInicio" class="camp-btn-sec">Menu</button>
       </div>
     </header>
@@ -141,7 +141,7 @@
           <div id="campDialogo" class="camp-dialogo"></div>
           <div id="campObjetivos" class="camp-objetivos"></div>
           <div class="camp-actions">
-            <button type="button" id="campIniciar" class="principal" disabled>Começar missão na IDE</button>
+            <button type="button" id="campIniciar" class="principal" disabled>Iniciar missão na IDE</button>
           </div>
         </div>
       </div>
@@ -166,24 +166,23 @@
 <div id="campResultado" class="camp-resultado-float" hidden></div>
 
 <header class="sandbox-refresh__topbar">
-  <a class="sandbox-refresh__brand" href="../index.html" aria-label="jacarEV3 início"><img src="logo.png" alt="jacarEV3"></a>
-  <div class="sandbox-refresh__status"><span class="status-pulse" aria-hidden="true"></span><span>laboratório aberto</span><span>/</span><span>sandbox 02</span></div>
+  <a class="sandbox-refresh__brand" href="../index.html" aria-label="Voltar para o início"><img src="logo.png" alt="jacarEV3"></a>
+  <div class="sandbox-refresh__status"><span class="status-pulse" aria-hidden="true"></span><span>Laboratório Livre</span></div>
   <nav class="sandbox-refresh__nav" aria-label="Navegação"><a href="../campanha/">campanha</a><a href="../obr/">editor OBR</a><a href="../index.html">início</a></nav>
   <div class="sandbox-refresh__tools">
     <button type="button" id="btnMenuModos" class="btn-menu-modos" title="Trocar modo">Modos</button>
-    <span id="badgeModo" class="badge-modo">Sandbox</span>
+    <span id="badgeModo" class="badge-modo">Laboratório Livre</span>
     <span id="status">iniciando…</span>
     <span id="gpStatus" class="info" title="Controle USB/Bluetooth">controle: —</span>
   </div>
 </header>
 <section class="sandbox-refresh__intro" aria-labelledby="sandbox-heading">
-  <div><span class="sandbox-refresh__eyebrow">02 / laboratório aberto <i></i> escreva · simule · observe</span><h1 id="sandbox-heading">Sandbox <em>em movimento.</em></h1><p>Escreva Python, escolha um cenário e acompanhe o comportamento do robô na arena virtual.</p></div>
-  <span class="sandbox-refresh__live"><i></i> jacarev3 real carregada</span>
+  <div><h1 id="sandbox-heading">Laboratório <em>Livre</em></h1><p>Escreva Python, escolha um cenário e acompanhe o comportamento do robô na arena virtual.</p></div>
 </section>
 
 <main>
 <section class="painel painel-codigo">
-    <h2>Editor — <span style="text-transform:none">digite <kbd>robo.</kbd> ou <kbd>p.</kbd> pro autocomplete</span></h2>
+    <h2>Editor — <span style="text-transform:none">digite <kbd>robo.</kbd> ou <kbd>p.</kbd> para ver sugestões de código</span></h2>
     <div class="linha" style="margin-top:0">
       <label class="biblioteca-filtro">Categoria
         <select id="categoriaExemplo" aria-label="Categoria de exemplos" disabled></select>
@@ -200,12 +199,12 @@
     </div>
     <div id="editor" style="margin-top:8px"></div>
     <div class="linha">
-      <button id="btnRodar" class="principal" disabled>▶ Rodar script</button>
+      <button id="btnRodar" class="principal" disabled>▶ Executar programa</button>
       <span class="info" style="margin:0"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
       <label style="margin-left:auto">jacarev3 <input id="versao" type="text" placeholder="última"></label>
       <span class="info" style="margin:0" id="versaoInst"></span>
     </div>
-    <div class="termbar"><h2>Terminal</h2><button id="btnLimpar">Limpar Terminal</button></div>
+    <div class="termbar"><h2>Terminal</h2><button id="btnLimpar">Limpar terminal</button></div>
     <div id="terminal"></div>
     <div class="info">Sensores: <b>1</b> cor · <b>2</b> toque · <b>3</b> cor · <b>4</b> ultrassônico. Motores: <b>B</b> esquerda, <b>C</b> direita.
     <code>time.sleep()</code> avança o relógio do simulador (não trava a aba).</div>
@@ -213,8 +212,8 @@
 <section class="painel painel-arena">
     <h2>Arena virtual</h2>
     <div class="linha" style="margin:0 0 8px">
-      <div class="seg"><button id="btn2d" class="ativo">2D</button><button id="btn3d" disabled title="carregando Three.js…">3D</button></div>
-      <select id="cenario" title="Cenário"></select>
+      <div class="seg"><button id="btn2d" aria-label="Vista 2D" class="ativo">2D</button><button id="btn3d" aria-label="Vista 3D" disabled title="Carregando visualização 3D…">3D</button></div>
+      <select id="cenario" aria-label="Cenário"></select>
       <button id="btnCarregarArena" type="button" title="Importar arquivo .sArena do sBotics">📂 Importar .sArena</button>
       <button id="btnEditorMapasPage" type="button" title="Editor livre (traço e objetos)">✏️ Editor livre</button>
       <button id="btnEditorBlocos" type="button" title="Construtor modular OBR por ladrilhos 30×30">🧱 Editor por blocos</button>
@@ -223,7 +222,7 @@
       <input id="inputSArena" type="file" accept=".sArena,.sarena,.json" hidden>
     </div>
     <div class="linha arena-posicao" style="margin:0 0 8px">
-      <select id="inicio" title="Posição inicial do robô"></select>
+      <select id="inicio" aria-label="Posição inicial do robô"></select>
       <span id="opts3d" class="linha" style="margin:0" hidden>
         <select id="robo3d"><option value="ev3">Robô: LEGO EV3</option><option value="jacare">Robô: Jacaré</option><option value="capivara">Robô: Capivara</option><option value="caranguejo">Robô: Caranguejo</option><option value="tubarao">Robô: Tubarão</option><option value="sapo">Robô: Sapo</option><option value="elefante">Robô: Elefante</option><option value="camaleao">Robô: Camaleão</option><option value="escorpiao">Robô: Escorpiao</option><option value="coruja">Robô: Coruja</option> <option value="arara">Robô: Arara</option> <option value="fusca">Robô: Fusca</option><option value="opala">Robô: Opala</option> <option value="corcel">Robô: Corcel</option> <option value="carro">Robô: Carro</option>
         </select>
@@ -274,18 +273,18 @@
           <div class="monitor-robo-valor"><small>Motor C · direita</small><strong id="monitorMotorC">—</strong></div>
         </div>
         <div id="monitorVazio" class="monitor-robo-vazio">Execute um programa para acompanhar os sensores e motores.</div>
-        <p class="monitor-robo-nota">No replay, as velocidades são estimadas pelos encoders; no Teleop, são os comandos atuais. Cor e luz são medidas no ponto virtual do sensor. Este painel não interpreta o código Python.</p>
+        <p class="monitor-robo-nota">Na reprodução, a velocidade é estimada pelos sensores de rotação. No controle manual, o painel mostra a velocidade comandada. Cor e luz são medidas no ponto virtual do sensor. Este painel não interpreta o código Python.</p>
       </div>
     </section>
     <div class="linha">
       <button id="btnPlay" disabled>▶ Reproduzir</button>
-      <button type="button" id="btnTeleop" title="WASD ou gamepad — ao vivo">🎮 Teleop</button>
-      <input id="slider" type="range" min="0" max="1000" value="0" disabled>
-      <select id="vel"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <button type="button" id="btnTeleop" title="Controle o robô com WASD, as setas ou um controle conectado">🎮 Controle manual</button>
+      <input id="slider" aria-label="Linha do tempo da reprodução" type="range" min="0" max="1000" value="0" disabled>
+      <select id="vel" aria-label="Velocidade da reprodução"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
       <output id="tempoPlayback" class="relogio-sim" aria-live="off" title="Relógio da reprodução em segundos simulados: tempo atual / duração real calculada pelo programa">0,0 / 0,0 s simulados</output>
       <label><input id="som" type="checkbox" checked> som</label>
     </div>
-    <div class="info" id="resumo">Rode um script pra ver o robô.</div>
+    <div class="info" id="resumo">Execute um programa para ver o robô em movimento.</div>
     <h2>Bytes que a jacarev3 gerou</h2>
     <div id="tabela"><table><tbody id="corpo"></tbody></table></div>
     <div class="info" id="contaPacotes"></div>
@@ -316,7 +315,7 @@ from jacarev3 import protocolo as p
 from pyodide.ffi import to_js
 
 class TempoVirtualEsgotado(Exception):
-    """O script passou do limite de tempo simulado (evita loop infinito)."""
+    """O programa atingiu o limite de tempo simulado."""
 
 class ConexaoNavegador:
     def __init__(self, mac=None, canal=None, timeout=10, **_ignorado):
@@ -468,12 +467,12 @@ const OP = {
 
 const OPCODES = {
   [OP.SOUND]: ['som', 4], [OP.UI_WRITE]: ['LED', 2], [OP.INPUT_DEVICE]: ['sensor ler', 7],
-  [OP.OUT_RESET]: ['motor reset', 2], [OP.OUT_STOP]: ['motor parar', 3],
+  [OP.OUT_RESET]: ['zerar leitura do motor', 2], [OP.OUT_STOP]: ['motor parar', 3],
   [OP.OUT_SPEED]: ['motor velocidade', 3], [OP.OUT_START]: ['motor ligar', 2],
   [OP.OUT_TEST]: ['motor ocupado?', 3], [OP.OUT_READY]: ['motor pronto', 2],
   [OP.OUT_STEP_SPEED]: ['motor graus', 7], [OP.OUT_TIME_SPEED]: ['motor tempo', 7],
   [OP.OUT_STEP_SYNC]: ['base graus', 6], [OP.OUT_TIME_SYNC]: ['base tempo', 6],
-  [OP.OUT_CLR_COUNT]: ['encoder zerar', 2], [OP.OUT_GET_COUNT]: ['encoder ler', 3],
+  [OP.OUT_CLR_COUNT]: ['zerar sensor de rotação', 2], [OP.OUT_GET_COUNT]: ['ler sensor de rotação', 3],
 };
 const CORES_LED = ['DESLIGADO', 'VERDE', 'VERMELHO', 'AMBAR', 'VERDE_PISCA', 'VERMELHO_PISCA', 'AMBAR_PISCA', 'VERDE_PULSA', 'VERMELHO_PULSA', 'AMBAR_PULSA'];
 
@@ -504,7 +503,7 @@ function decodificar(pacote) {
   let i = 7;
   while (i < b.length) {
     const op = b[i++]; const def = OPCODES[op];
-    if (!def) { r.ops.push({ op, nome: 'opcode 0x' + op.toString(16), params: [] }); break; }
+    if (!def) { r.ops.push({ op, nome: 'código de operação 0x' + op.toString(16), params: [] }); break; }
     const params = [];
     for (let k = 0; k < def[1]; k++) { const q = lerParam(b, i); params.push(q.valor); i = q.prox; }
     r.ops.push({ op, nome: def[0], params });
@@ -546,6 +545,7 @@ class SimEV3 {
     this.motores = {}; for (const p of 'ABCD') this.motores[p] = { v: 0, setv: 0, modo: 'ocioso', rest: 0, enc: 0 };
     this.led = 'DESLIGADO';
     this.frames = [];
+    this.dicasSensor = new Map();
     this._gravar();
     this.eventos = []; this.pacotes = []; this.dist = 0;
   }
@@ -610,11 +610,15 @@ class SimEV3 {
     return { drenado: this.t - t0, ligados };
   }
 
+  posicaoSensorCor(x, y, th) {
+    return [x + 5.5 * Math.cos(th), y + 5.5 * Math.sin(th)];
+  }
+
   rgbEm(x, y, th, tempoS = this.t) {
     // Fonte da verdade: a cor do piso no instante da simulação.
     // Não usar um Canvas estático: o mesmo tapete alimenta o sensor e o 3D.
     _Cen.atualizarTapete?.(this.cen, this.tapete, tempoS);
-    const sx = x + 5.5 * Math.cos(th), sy = y + 5.5 * Math.sin(th);
+    const [sx, sy] = this.posicaoSensorCor(x, y, th);
     return this.cfg.amostragem === 'pixel' ? _Cen.lerPixel(this.tapete, sx, sy) : _Cen.lerArea(this.tapete, sx, sy, this.cfg.raioSensorCm);
   }
 
@@ -646,10 +650,29 @@ class SimEV3 {
     return Math.max(0, Math.min(255, best));
   }
 
-  lerSensor(porta, modo) {
+  registrarDicaSensor(cor, rgb) {
+    for (const ponto of this.cen.pontosEducativos || []) {
+      const gatilho = ponto.gatilhoSensor;
+      if (!gatilho || gatilho.cor !== cor || this.dicasSensor.has(ponto)) continue;
+      const [x, y] = this.posicaoSensorCor(this.x, this.y, this.th);
+      if (Math.hypot(x - gatilho.x, y - gatilho.y) > gatilho.raio) continue;
+      if (_Cen.intensidade(rgb, this.cfg.modoLuz) <= gatilho.refletanciaMax) {
+        this.dicasSensor.set(ponto, this.t);
+      }
+    }
+  }
+
+  lerSensor(porta, modo, leituraDoPrograma = false) {
     const tipo = this.cfg.sensores[porta + 1];
     if (!tipo) return null;
-    if (tipo === 'cor') return modo === 0 ? this.refletida() : modo === 1 ? 10 : this.corEm(this.x, this.y, this.th);
+    if (tipo === 'cor') {
+      if (modo === 0) return this.refletida();
+      if (modo === 1) return 10;
+      const rgb = this.rgbEm(this.x, this.y, this.th);
+      const cor = _Cen.classificarCor(...rgb);
+      if (modo === 2 && leituraDoPrograma) this.registrarDicaSensor(cor, rgb);
+      return cor;
+    }
     if (tipo === 'toque') return this.ultrassonico() < 1.5 ? 1 : 0;
     return this.ultrassonico();
   }
@@ -679,7 +702,7 @@ class SimEV3 {
       case OP.UI_WRITE: return `LED ${CORES_LED[q[1]] || q[1]}`;
       case OP.INPUT_DEVICE: return `ler sensor porta ${q[2] + 1} modo ${q[4]}`;
       case OP.OUT_TEST: return `motor ${P(q[1])} ocupado?`;
-      case OP.OUT_GET_COUNT: return `ler encoder ${'ABCD'[q[1]]}`;
+      case OP.OUT_GET_COUNT: return `ler sensor de rotação ${'ABCD'[q[1]]}`;
       default: return o.nome;
     }
   }
@@ -712,7 +735,7 @@ class SimEV3 {
       case OP.UI_WRITE: this.led = CORES_LED[q[1]] || 'DESLIGADO';
         this.eventos.push({ t: this.t, tipo: 'led', cor: this.led }); break;
       case OP.INPUT_DEVICE: {
-        const v = this.lerSensor(q[2], q[4]); if (v === null) return 'erro';
+        const v = this.lerSensor(q[2], q[4], saida?.length >= 4); if (v === null) return 'erro';
         if (dv) for (let k = 0; k + 4 <= saida.length; k += 4) dv.setFloat32(k, v, true); break;
       }
     }
@@ -912,7 +935,7 @@ const Ide = (() => {
   const BASE = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs';
 
   function fallback(el, aviso) {
-    el.innerHTML = '<textarea spellcheck="false"></textarea>';
+    el.innerHTML = '<textarea spellcheck="false" aria-label="Editor de código Python"></textarea>';
     const ta = el.firstChild;
     ta.addEventListener('keydown', (e) => {
       if (e.key === 'Tab') { e.preventDefault(); ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end'); }
@@ -950,7 +973,7 @@ const Ide = (() => {
 
   function criar(el, valorInicial) {
     if (typeof require === 'undefined' || !require.config) {
-      const ed = fallback(el, 'Monaco não carregou (CDN bloqueado?) — usando editor simples.'); ed.setValue(valorInicial); return Promise.resolve(ed);
+      const ed = fallback(el, 'Não foi possível carregar o Monaco. O editor simples está disponível.'); ed.setValue(valorInicial); return Promise.resolve(ed);
     }
     return new Promise((resolve) => {
       window.MonacoEnvironment = { getWorkerUrl: () => URL.createObjectURL(new Blob(
@@ -960,14 +983,14 @@ const Ide = (() => {
       require(['vs/editor/editor.main'], () => {
         registrarProviders(monaco, () => Api.atual);
         const m = monaco.editor.create(el, {
-          value: valorInicial, language: 'python', theme: 'vs-dark', automaticLayout: true,
+          value: valorInicial, language: 'python', ariaLabel: 'Editor de código Python', theme: 'vs-dark', automaticLayout: true,
           fontSize: 13, minimap: { enabled: false }, scrollBeyondLastLine: false, tabSize: 4, insertSpaces: true,
           wordBasedSuggestions: 'off', quickSuggestions: { other: true, comments: false, strings: true },
           suggestOnTriggerCharacters: true, snippetSuggestions: 'top',
         });
         resolve({ tipo: 'monaco', getValue: () => m.getValue(), setValue: (v) => m.setValue(v),
           aoRodar: (fn) => m.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, fn) });
-      }, () => { const ed = fallback(el, 'Monaco falhou ao carregar — usando editor simples.'); ed.setValue(valorInicial); resolve(ed); });
+      }, () => { const ed = fallback(el, 'O Monaco falhou ao carregar. O editor simples está disponível.'); ed.setValue(valorInicial); resolve(ed); });
     });
   }
   return { criar };
@@ -1047,7 +1070,7 @@ const Playback = (() => {
     eventosDicasCidade = [];
     MonitorRobo.atualizar(null);
     const dica = $('dicaCidade'); if (dica) { dica.hidden = true; delete dica.dataset.dica; }
-    $('resumo').textContent = 'Rode um script pra ver o robô.';
+    $('resumo').textContent = 'Execute um programa para ver o robô em movimento.';
     const relogio = $('tempoPlayback'); if (relogio) relogio.textContent = '0,0 / 0,0 s simulados';
   }
 
@@ -1137,8 +1160,20 @@ const Playback = (() => {
     desenhar(t);
   }
 
-  // Eventos calculados a partir dos frames reais, nunca a partir da posição
-  // dos edifícios. A reprodução e o slider mostram a MESMA dica no mesmo t.
+  function pontoPorProximidade(pontos, x, y) {
+    let escolhido = null, menor = Infinity;
+    for (const ponto of pontos) {
+      if (ponto.gatilhoSensor) continue;
+      const dx = x - ponto.x, dy = y - ponto.y, d2 = dx * dx + dy * dy;
+      if (d2 <= ponto.raio * ponto.raio && d2 < menor) {
+        escolhido = ponto; menor = d2;
+      }
+    }
+    return escolhido;
+  }
+
+  // Combina a passagem por regiões educativas com as leituras registradas
+  // pelo programa. O mesmo instante exibe a mesma dica ao voltar no tempo.
   function prepararDicasCidade(s) {
     eventosDicasCidade = [];
     const pontos = cen?.pontosEducativos || [];
@@ -1147,18 +1182,16 @@ const Playback = (() => {
     let anterior = null;
     for (let i = 0; i + STRIDE <= frames.length; i += STRIDE) {
       const x = frames[i+1], y = frames[i+2], instante = frames[i];
-      let atual = null, menor = Infinity;
-      for (const p of pontos) {
-        const dx = x-p.x, dy = y-p.y, distancia2 = dx*dx+dy*dy;
-        if (distancia2 <= p.raio*p.raio && distancia2 < menor) {
-          atual = p; menor = distancia2;
-        }
-      }
+      const atual = pontoPorProximidade(pontos, x, y);
       if (atual !== anterior && atual) {
         eventosDicasCidade.push({ t: instante, ponto: atual });
       }
       anterior = atual;
     }
+    for (const [ponto, instante] of s.dicasSensor) {
+      eventosDicasCidade.push({ t: instante, ponto });
+    }
+    eventosDicasCidade.sort((a, b) => a.t - b.t);
   }
 
   function atualizarDicaCidade(est, aoVivo = false) {
@@ -1181,12 +1214,10 @@ const Playback = (() => {
       }
       if (ultimo && est.t - ultimo.t <= 13) escolhido = ultimo.ponto;
     } else {
-      // Antes de rodar o código ou no modo teleop: leitura direta da posição.
-      let menor = Infinity;
-      for (const ponto of pontos) {
-        const dx = est.x-ponto.x, dy = est.y-ponto.y, d2 = dx*dx+dy*dy;
-        if (d2 <= ponto.raio*ponto.raio && d2 < menor) {
-          escolhido = ponto; menor = d2;
+      escolhido = pontoPorProximidade(pontos, est.x, est.y);
+      if (aoVivo && App.sim?.cen === cen) {
+        for (const [ponto, instante] of App.sim.dicasSensor) {
+          if (instante <= est.t && est.t - instante <= 13) escolhido = ponto;
         }
       }
     }
@@ -1357,7 +1388,7 @@ const Playback = (() => {
       aplicarCenario();
       desenhar(0);
       btnCarregarArena.textContent = '📂 Importar .sArena';
-      Terminal.sys(`Arena importada: ${cenario.nome} (${cenario.tilesOriginais.length} tiles)`);
+      Terminal.sys(`Arena importada: ${cenario.nome} (${cenario.tilesOriginais.length} ladrilhos)`);
     } catch (erro) {
       console.error('[sArena]', erro);
       btnCarregarArena.textContent = textoAnterior;
@@ -1441,25 +1472,25 @@ const GamepadPonte = (() => {
     const b = document.getElementById('btnTeleop');
     if (!b) return;
     if (rodando) {
-      b.textContent = '⏹ Parar teleop';
+      b.textContent = '⏹ Parar controle manual';
       b.classList.add('ativo');
     } else {
-      b.textContent = '🎮 Teleop';
+      b.textContent = '🎮 Controle manual';
       b.classList.remove('ativo');
     }
   }
 
   window.addEventListener('gamepadconnected', (e) => {
     index = e.gamepad.index;
-    ultimoId = e.gamepad.id || 'gamepad';
+    ultimoId = e.gamepad.id || 'controle USB/Bluetooth';
     atualizarUi('controle: ' + (ultimoId.length > 36 ? ultimoId.slice(0, 36) + '…' : ultimoId));
-    if (typeof Terminal !== 'undefined' && Terminal.sys) Terminal.sys('🎮 pad: ' + ultimoId);
+    if (typeof Terminal !== 'undefined' && Terminal.sys) Terminal.sys('🎮 Controle conectado · ' + ultimoId);
   });
   window.addEventListener('gamepaddisconnected', (e) => {
     if (index === e.gamepad.index) {
       index = null;
-      atualizarUi(ativo ? 'teleop: teclado WASD' : 'controle: —');
-      if (typeof Terminal !== 'undefined' && Terminal.sys) Terminal.sys('🎮 pad desconectado');
+      atualizarUi(ativo ? 'controle manual · teclado WASD' : 'controle: —');
+      if (typeof Terminal !== 'undefined' && Terminal.sys) Terminal.sys('🎮 Controle desconectado');
     }
   });
 
@@ -1469,7 +1500,7 @@ const GamepadPonte = (() => {
     if (index != null && pads[index]) gp = pads[index];
     else {
       for (const p of pads) {
-        if (p) { gp = p; index = p.index; ultimoId = p.id || 'gamepad'; break; }
+        if (p) { gp = p; index = p.index; ultimoId = p.id || 'controle USB/Bluetooth'; break; }
       }
     }
     if (!gp) return null;
@@ -1618,9 +1649,9 @@ const GamepadPonte = (() => {
 
     const t0 = performance.now();
     let last = t0;
-    atualizarUi('teleop: WASD/setas ou pad');
+    atualizarUi('controle manual · teclado ou controle conectado');
     if (typeof Terminal !== 'undefined' && Terminal.sys) {
-      Terminal.sys('🎮 TELEOP — WASD ou setas andam · Espaço para · E apita · Q/R LED · Esc para');
+      Terminal.sys('🎮 Controle manual — WASD ou setas para mover · Espaço para frear · E apita · Q/R acende o LED · Esc encerra');
     }
 
     return new Promise((resolve) => {
@@ -1633,7 +1664,7 @@ const GamepadPonte = (() => {
           }
           mostrarAoVivo();
           atualizarUi(lerPad() ? ('controle: ' + ultimoId) : 'controle: —');
-          if (typeof Terminal !== 'undefined' && Terminal.sys) Terminal.sys('🎮 teleop parado');
+          if (typeof Terminal !== 'undefined' && Terminal.sys) Terminal.sys('🎮 Controle manual encerrado');
           if (App.sim && (App.sim.frames || []).length > 1 && typeof Playback !== 'undefined') {
             Playback.carregar(App.sim);
           }
@@ -1662,7 +1693,7 @@ const GamepadPonte = (() => {
 
         const st = document.getElementById('resumo');
         if (st && App.sim) {
-          st.textContent = `teleop ${(elapsed).toFixed(0)}/${limite_s}s · (${App.sim.x.toFixed(0)}, ${App.sim.y.toFixed(0)}) cm · ${e.fonte}`;
+          st.textContent = `Controle manual ${(elapsed).toFixed(0)}/${limite_s} s · (${App.sim.x.toFixed(0)}, ${App.sim.y.toFixed(0)}) cm · ${e.fonte.replace('pad', 'controle')}`;
         }
 
         teleopRaf = requestAnimationFrame(frame);
@@ -1694,7 +1725,7 @@ const GamepadPonte = (() => {
     App.sim.avancar(dt);
     mostrarAoVivo();
     const st = document.getElementById('resumo');
-    if (st) st.textContent = `teleop py · (${App.sim.x.toFixed(0)}, ${App.sim.y.toFixed(0)}) cm · ${e.fonte}`;
+    if (st) st.textContent = `Controle manual por Python · (${App.sim.x.toFixed(0)}, ${App.sim.y.toFixed(0)}) cm · ${e.fonte.replace('pad', 'controle')}`;
     return !!e.end;
   }
   function resetPasso() { _passoLast = 0; }
@@ -1716,11 +1747,11 @@ globalThis.ev3Ponte = {
 const status = (s, cls = '') => { const e = $('status'); e.textContent = s; e.className = cls; };
 
 async function iniciarPython() {
-  status('carregando Pyodide (Python em WebAssembly)…');
+  status('Preparando o ambiente Python…');
   const py = App.py = await loadPyodide();
   py.setStdout({ batched: (s) => Terminal.out(s) });
   py.setStderr({ batched: (s) => Terminal.err(s) });
-  status('instalando jacarev3 do PyPI via micropip…');
+  status('Instalando a biblioteca jacarev3…');
   await py.loadPackage('micropip');
   const v = $('versao').value.trim();
   await py.pyimport('micropip').install(v ? 'jacarev3==' + v : 'jacarev3');
@@ -1731,7 +1762,7 @@ async function iniciarPython() {
   const desc = py.globals.get('descrever_api')();
   if (desc) Api.atual = JSON.parse(desc);
   $('versaoInst').textContent = 'jacarev3 v' + (Api.atual.versao || '0.6.0');
-  Terminal.sys(`jacarev3 v${Api.atual.versao || '0.6.0'} instalada — ${(Api.atual.robo || []).length} métodos no autocomplete.`);
+  Terminal.sys(`jacarev3 v${Api.atual.versao || '0.6.0'} instalada — ${(Api.atual.robo || []).length} métodos nas sugestões de código.`);
 }
 
 const LIMITE_SIM_MAX = 300;
@@ -1739,7 +1770,7 @@ const LIMITE_SIM_MAX = 300;
 async function rodar() {
   if (!App.pronto || App.executando) return;
   const btn = $('btnRodar');
-  App.executando = true; btn.disabled = true; btn.textContent = '⏳ Rodando…';
+  App.executando = true; btn.disabled = true; btn.textContent = '⏳ Executando…';
   Terminal.limpar();
   App.sim = new SimEV3($('cenario').value, { inicio: $('inicio').value });
   MonitorRobo.atualizar(null);
@@ -1769,12 +1800,12 @@ async function rodar() {
       const args = mTele[1].split(',').map((s) => s.trim()).filter(Boolean);
       const sec = args[0] && !isNaN(+args[0]) ? +args[0] : limite;
       const vel = args[1] && !isNaN(+args[1]) ? +args[1] : 45;
-      Terminal.sys('▶ teleop pelo código (' + sec + 's, vel ' + vel + ') — WASD/setas ou gamepad');
-      if (typeof gamepadPonte === 'undefined') throw new Error('gamepadPonte não carregou');
+      Terminal.sys('▶ Controle manual pelo programa (' + sec + ' s, velocidade ' + vel + ') — teclado ou controle conectado');
+      if (typeof gamepadPonte === 'undefined') throw new Error('O controle manual não foi carregado (gamepadPonte).');
       await gamepadPonte.teleop(sec, vel);
       res = 'ok';
     } else if (/\bawait\b/.test(codigo) || /gamepadPonte\s*\.\s*passo/.test(codigo)) {
-      Terminal.sys('▶ script async…');
+      Terminal.sys('▶ Executando programa assíncrono…');
       if (typeof gamepadPonte !== 'undefined' && gamepadPonte.resetPasso) gamepadPonte.resetPasso();
       const body = codigo.split('\n').map((l) => '    ' + l).join('\n');
       await App.py.runPythonAsync(
@@ -1793,7 +1824,7 @@ async function rodar() {
     Terminal.err('Erro: ' + (e.message || String(e)));
     res = 'erro';
   } finally {
-    App.executando = false; btn.disabled = false; btn.textContent = '▶ Rodar script';
+    App.executando = false; btn.disabled = false; btn.textContent = '▶ Executar programa';
     if (btnResetSinal) btnResetSinal.disabled = false;
   }
   const s = App.sim;
@@ -1807,7 +1838,7 @@ async function rodar() {
     } catch (_) {}
     const ms = (performance.now() - t0).toFixed(0);
     $('resumo').textContent = `${(s.t||0).toFixed(1)} s simulados em ${ms} ms · ${(s.pacotes||[]).length} pacotes · ${(s.dist||0).toFixed(0)} cm andados`;
-    Terminal.sys(res === 'erro' ? '✖ terminou com erro' : `✔ fim (${res}): ${(s.pacotes||[]).length} pacotes, ${(s.t||0).toFixed(1)} s`);
+    Terminal.sys(res === 'erro' ? '✖ terminou com erro' : `✔ Execução ${res === 'limite' ? 'encerrada no limite de tempo' : 'concluída'} · ${(s.pacotes||[]).length} pacotes, ${(s.t||0).toFixed(1)} s`);
     if (res === 'ok' && s.t < limite - 0.05) {
       Terminal.sys(`ℹ O código terminou normalmente após ${s.t.toFixed(1)} s. O limite de ${limite} s é um teto, não uma duração obrigatória.`);
     }
@@ -1893,7 +1924,7 @@ const CampanhaUI = {
     const ti = $('telaInicio'); if (ti) ti.hidden = true;
     document.body.classList.remove('modo-inicio', 'modo-campanha', 'lobby-aberto');
     document.body.classList.add('modo-sandbox');
-    const b = $('badgeModo'); if (b) b.textContent = 'Sandbox';
+    const b = $('badgeModo'); if (b) b.textContent = 'Laboratório Livre';
   },
 
   entrarCampanha() {
@@ -2014,7 +2045,7 @@ const CampanhaUI = {
       '<p><strong>' + d.personagem + ':</strong> ' + d.texto + '</p>').join('');
     if ($('campDialogo')) $('campDialogo').innerHTML = intro || '<p>Sem introdução.</p>';
     const objs = (m.objetivos || []).map((o) => {
-      let txt = o.id;
+      let txt = Campanha.rotuloObjetivo(o.id);
       if (o.tipo === 'dist_min') txt = 'Andar ≥ ' + o.cm + ' cm';
       if (o.tipo === 'api_usada') txt = 'Usar: ' + (o.metodos || []).join(', ');
       if (o.tipo === 'regiao') txt = 'Chegar na região marcada';
@@ -2057,7 +2088,7 @@ const CampanhaUI = {
     if ($('hudTentativas')) $('hudTentativas').textContent = 'tentativas: ' + (save.missoes[m.id]?.tentativas || 0);
     const res = $('campResultado'); if (res) res.hidden = true;
 
-    Terminal.sys('📖 Missão: ' + m.titulo + ' — complete o código e clique em Rodar script');
+    Terminal.sys('📖 Missão: ' + m.titulo + ' — complete o código e clique em Executar programa');
     Terminal.sys('💡 A cada 3 tentativas sem sucesso o sistema libera uma dica automaticamente.');
   },
 
@@ -2127,9 +2158,9 @@ const CampanhaUI = {
     const stars = '★'.repeat(n) + '☆'.repeat(5 - n);
     const simPct = Math.round((r.similaridade || 0) * 100);
     const objs = Object.entries(r.objetivos || {}).map(([id, ok]) =>
-      '<li class="' + (ok ? 'ok' : 'fail') + '">' + (ok ? '✓' : '✗') + ' ' + id + '</li>').join('');
+      '<li class="' + (ok ? 'ok' : 'fail') + '">' + (ok ? '✓' : '✗') + ' ' + Campanha.rotuloObjetivo(id) + '</li>').join('');
     box.innerHTML =
-      '<button type="button" class="camp-resultado-fechar" id="campFechaResultado">×</button>' +
+      '<button type="button" class="camp-resultado-fechar" id="campFechaResultado" aria-label="Fechar resultado">×</button>' +
       '<h3>' + (r.ok ? 'Missão cumprida!' : 'Ainda não…') + ' <span class="camp-stars">' + stars + '</span></h3>' +
       fala +
       '<ul class="camp-obj-result">' + objs + '</ul>' +
@@ -2140,7 +2171,7 @@ const CampanhaUI = {
           '<button type="button" class="principal" id="campProxMissao">Próxima missão</button>' +
           '<button type="button" class="camp-btn-sec" id="campAposOk">Lista de missões</button>' +
           '</div>'
-        : '<p class="camp-hint-mod">Ajuste o código e rode de novo. Dica automática a cada 3 falhas.</p>');
+        : '<p class="camp-hint-mod">Ajuste o código e execute o programa novamente. Dica automática a cada 3 falhas.</p>');
     const fechar = () => { box.hidden = true; };
     const btnX = $('campFechaResultado');
     if (btnX) btnX.onclick = fechar;
@@ -2202,7 +2233,7 @@ async function iniciar() {
   const btnT = $('btnTeleop');
   if (btnT) btnT.onclick = () => {
     if (typeof gamepadPonte !== 'undefined') gamepadPonte.toggleTeleop();
-    else Terminal.err('teleop não carregou');
+    else Terminal.err('O controle manual não foi carregado.');
   };
   Terminal.limpar();
   Playback.iniciar();
@@ -2266,15 +2297,15 @@ async function iniciar() {
   }
   if (window.CampanhaUI) CampanhaUI.wire();
   else window.addEventListener('campanha-pronta', () => CampanhaUI.wire());
-  Terminal.sys('🎮 Controle: conecte o pad e aperte um botão (exemplo "Controle (gamepad)")');
+  Terminal.sys('🎮 Para usar um controle, conecte-o e pressione um botão.');
 
   window.addEventListener('vista3d-pronta', () => Playback.habilitar3D());
   if (window.Vista3D) Playback.habilitar3D();
-  setTimeout(() => { if (!window.Vista3D) { $('btn3d').title = 'Three.js não carregou (CDN bloqueado?)'; $('btn3d').textContent = '3D ✕'; } }, 20000);
+  setTimeout(() => { if (!window.Vista3D) { $('btn3d').title = 'Não foi possível carregar a visualização 3D (Three.js).'; $('btn3d').textContent = '3D ✕'; } }, 20000);
   const _modoUrl = new URLSearchParams(location.search).get('modo');
   // Carrega a biblioteca em paralelo à inicialização do Python.
   const preparoPython = iniciarPython().catch((e) => {
-    status('falhou: ' + e.message, 'erro');
+    status('Falha ao preparar o ambiente Python. ' + e.message, 'erro');
     Terminal.err(String(e));
   });
   let codigoInicial = '# Selecione um programa na biblioteca de exemplos.\n';
@@ -2308,7 +2339,7 @@ async function iniciar() {
     );
   }
   if (ed.aviso) Terminal.sys('⚠ ' + ed.aviso);
-  if (App.executarPy) { App.pronto = true; $('btnRodar').disabled = false; status('pronto — jacarev3 real carregada' + (ed.tipo === 'monaco' ? ' · Monaco ativo' : ''), 'ok'); }
+  if (App.executarPy) { App.pronto = true; $('btnRodar').disabled = false; status('Ambiente Python pronto' + (ed.tipo === 'monaco' ? ' · Monaco ativo' : ''), 'ok'); }
 }
 
 iniciar();

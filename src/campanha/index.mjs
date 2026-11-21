@@ -35,6 +35,7 @@ export {
   tokensCodigo,
 } from './pontuacao.mjs';
 export { carregarCatalogo } from './loader.mjs';
+export { rotuloObjetivo } from './rotulos.mjs';
 export { Dialogo, falar as dialogoFalar, initDialogo } from './dialogo/dialogo.mjs';
 
 import { carregarCatalogo } from './loader.mjs';

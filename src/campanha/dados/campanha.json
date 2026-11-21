@@ -13,7 +13,7 @@
     {
       "id": "sensores-obr",
       "titulo": "2 · Sensores OBR",
-      "descricao": "Array de 3 cores (portas 1–3), ultrassom e garra no motor A.",
+      "descricao": "Três sensores de cor (portas 1 a 3), ultrassom e garra no motor A.",
       "cor": "#22c55e",
       "arquivo": "temas/sensores-obr.json"
     },

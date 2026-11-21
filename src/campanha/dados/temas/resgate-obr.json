@@ -9,7 +9,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "ev3",
-        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missão: feche e abra a garra (motor A).\n# graus sempre positivos; velocidade negativa inverte.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    print('Fechando…')\n    # TODO: girar_motor_graus A\n    time.sleep(0.3)\n    print('Abrindo…')\n    time.sleep(0.3)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missão: feche e abra a garra (motor A).\n# graus sempre positivos; velocidade negativa inverte.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    print('Fechando…')\n    # A fazer: girar_motor_graus A\n    time.sleep(0.3)\n    print('Abrindo…')\n    time.sleep(0.3)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3\nimport time\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.girar_motor_graus('A', 90, 35)\n    time.sleep(0.35)\n    robo.girar_motor_graus('A', 90, -35)\n    time.sleep(0.35)\n",
@@ -94,7 +94,7 @@
         "cenario": "desvio",
         "inicio": "centro",
         "robo3d": "ev3",
-        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missão: avance até o ultrassom marcar menos de 20 cm, então pare.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    while True:\n        d = robo.ler_sensor(4, p.MODO_ULTRASSONICO_CM)\n        # TODO: se d < 20: parar; senão andar devagar\n        time.sleep(0.05)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missão: avance até o ultrassom marcar menos de 20 cm, então pare.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    while True:\n        d = robo.ler_sensor(4, p.MODO_ULTRASSONICO_CM)\n        # A fazer: se d < 20: parar; senão andar devagar\n        time.sleep(0.05)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3, protocolo as p\nimport time\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    while True:\n        d = robo.ler_sensor(4, p.MODO_ULTRASSONICO_CM)\n        if d < 20:\n            robo.parar_motor('B')\n            robo.parar_motor('C')\n            break\n        robo.mover_continuo('B', 25)\n        robo.mover_continuo('C', 25)\n        time.sleep(0.05)\n"
@@ -189,7 +189,7 @@
             "nome": "vitima"
           }
         ],
-        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missão: aproxime, feche a garra (A) para 'pegar' a vítima.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # TODO: avançar, monitorar US, fechar garra\n    time.sleep(0.5)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missão: aproxime, feche a garra (A) para 'pegar' a vítima.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # A fazer: avançar, monitorar US, fechar garra\n    time.sleep(0.5)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3, protocolo as p\nimport time\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    while True:\n        d = robo.ler_sensor(4, p.MODO_ULTRASSONICO_CM)\n        if d < 18:\n            robo.parar_motor('B')\n            robo.parar_motor('C')\n            break\n        robo.mover_continuo('B', 22)\n        robo.mover_continuo('C', 22)\n        time.sleep(0.05)\n    robo.girar_motor_graus('A', 90, 35)\n    time.sleep(0.5)\n"

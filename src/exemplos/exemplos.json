@@ -21,7 +21,7 @@
     {
       "id": "obr",
       "nome": "OBR Nacional",
-      "descricao": "Array de 3 cores, ultrassom e garra."
+      "descricao": "Conjunto de três sensores de cor, ultrassom e garra."
     },
     {
       "id": "transito",
@@ -36,7 +36,7 @@
     {
       "id": "ferramentas",
       "nome": "Ferramentas e diagnóstico",
-      "descricao": "Teleop e tratamento de erros."
+      "descricao": "Controle manual e tratamento de erros."
     }
   ],
   "exemplos": [
@@ -72,8 +72,8 @@
     },
     {
       "id": "gamepad",
-      "nome": "Controle / teclado — teleop pelo código",
-      "descricao": "Exemplo de teleop com teclado ou controle conectado. · Mapa: treino/padrao",
+      "nome": "Controle manual pelo código",
+      "descricao": "Use o teclado ou um controle conectado para mover o robô pelo programa. · Mapa: treino/padrao",
       "categoria": "ferramentas",
       "dificuldade": "Intermediário",
       "cenario": "treino",
@@ -102,7 +102,7 @@
     },
     {
       "id": "topico",
-      "nome": "Seguidor — array 3 sensores",
+      "nome": "Seguidor de linha com três sensores",
       "descricao": "Seguidor proporcional com 3 sensores (portas 1 e 3). · Mapa: treino/padrao",
       "categoria": "linha",
       "dificuldade": "Intermediário",
@@ -202,7 +202,7 @@
     },
     {
       "id": "obr_array",
-      "nome": "OBR — array 3 sensores + verde",
+      "nome": "OBR — três sensores com marcação verde",
       "descricao": "Segue linha com portas 1–3 no treino; verde e US quando existirem. · Mapa: treino/padrao",
       "categoria": "obr",
       "dificuldade": "Intermediário",

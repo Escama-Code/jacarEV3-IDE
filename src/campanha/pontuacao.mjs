@@ -228,7 +228,7 @@ export function pontuarResposta(codigoAluno, missao, { objetivosOk, tempoSim } =
   return {
     similaridade,
     rank,
-    rankLabel: rank ? labels[rank] : 'Sem rank (objetivos pendentes)',
+    rankLabel: rank ? labels[rank] : 'Sem classificação (objetivos pendentes)',
     indiceReferencia,
     maxRank: 'S',
     totalAlternativas: refsUteis.length,

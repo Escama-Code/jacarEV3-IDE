@@ -638,7 +638,7 @@
   async function abrir(){
     if(ativo)return;
     try{
-      if(document.body.classList.contains('modo-campanha'))throw Error('Editor disponível no Sandbox.');
+      if(document.body.classList.contains('modo-campanha'))throw Error('Abra o Laboratório Livre para usar o editor de mapas.');
       if(typeof Playback !== 'undefined') Playback.prepararEdicao?.();
       ativo=true;
       const modal=$('mapEditorModal');

@@ -376,7 +376,7 @@ export function parseSArena(json) {
   }
   // Os primeiros elementos podem ser metadados ({rotation:1}, {y:1}).
   const tiles=json.tiles.filter(tileValido);
-  if (!tiles.length) throw new Error('sArenaParser: nenhum tile com x, y e z válidos.');
+  if (!tiles.length) throw new Error('sArenaParser: nenhum ladrilho com coordenadas x, y e z válidas.');
   prepararSalasDeResgate(tiles);
   const minX=Math.min(...tiles.map(t=>t.x)),maxX=Math.max(...tiles.map(t=>t.x));
   const minZ=Math.min(...tiles.map(t=>t.z)),maxZ=Math.max(...tiles.map(t=>t.z));

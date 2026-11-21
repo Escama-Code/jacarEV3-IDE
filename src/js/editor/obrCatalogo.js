@@ -43,13 +43,13 @@
     },
     // p.3 — gap (lacuna)
     'obr-gap': {
-      id: 'obr-gap', cat: 'perigo', nome: 'Gap (lacuna)',
+      id: 'obr-gap', cat: 'perigo', nome: 'Lacuna na linha',
       w: 1, h: 1, ports: ['N', 'S'],
       desc: 'Linha interrompida no centro (100 mm)',
     },
     // p.4 — gap com pedaços
     'obr-gap-blocos': {
-      id: 'obr-gap-blocos', cat: 'perigo', nome: 'Gap com blocos',
+      id: 'obr-gap-blocos', cat: 'perigo', nome: 'Lacuna com blocos',
       w: 1, h: 1, ports: ['N', 'S'],
       desc: 'Segmentos curtos na linha',
     },

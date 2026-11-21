@@ -9,7 +9,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "jacare",
-        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missao: LED verde e um apito pronto para a pista.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # TODO: led VERDE e apitar uma vez\n    time.sleep(0.4)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missao: LED verde e um apito pronto para a pista.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # A fazer: led VERDE e apitar uma vez\n    time.sleep(0.4)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3\nimport time\n\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.led('VERDE')\n    robo.apitar(880, 200)\n    time.sleep(0.4)\n",
@@ -88,7 +88,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "jacare",
-        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missao: ande reto cerca de 20 cm e pare.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.led('VERDE')\n    # TODO: base ou motores depois parar\n    time.sleep(0.2)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missao: ande reto cerca de 20 cm e pare.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.led('VERDE')\n    # A fazer: base ou motores depois parar\n    time.sleep(0.2)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3\nimport time\n\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.definir_base('B', 'C')\n    robo.led('VERDE')\n    robo.mover_base(35)\n    time.sleep(1.5)\n    robo.parar_base()\n",
@@ -168,7 +168,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "jacare",
-        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missao: reset do giroscopio e giro exato de 90 graus.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # TODO: resetar giro e depois girar exato\n    time.sleep(0.2)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missão: zere o giroscópio e gire exatamente 90 graus.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # A fazer: usar resetar_giro e depois girar_exato\n    time.sleep(0.2)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3\n\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.definir_base('B', 'C')\n    robo.resetar_giro(1)\n    robo.girar_exato(90, velocidade=25, porta_giro=1)\n",
@@ -233,7 +233,7 @@
         "intro": [
           {
             "personagem": "Árbitro",
-            "texto": "90 graus contam ponto. Encoder sozinho escorrega — use o giro."
+            "texto": "O giro de 90 graus conta ponto. Use o giroscópio, pois as rodas podem escorregar."
           }
         ],
         "sucesso": [
@@ -245,7 +245,7 @@
         "fracasso": [
           {
             "personagem": "Árbitro",
-            "texto": "Reset + girar_exato, nessa ordem."
+            "texto": "Use resetar_giro e depois girar_exato."
           }
         ]
       },
@@ -259,7 +259,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "jacare",
-        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: siga a linha ate a marca regiao.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.led('VERDE')\n    # TODO: seguidor ate a regiao\n    time.sleep(0.2)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: siga a linha ate a marca regiao.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.led('VERDE')\n    # A fazer: seguidor ate a regiao\n    time.sleep(0.2)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3, protocolo as p\n\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.led('VERDE')\n    while True:\n        luz = robo.ler_sensor(3, p.MODO_COR_REFLETIDA)\n        if luz < 30:\n            robo.mover_continuo('B', 12)\n            robo.mover_continuo('C', 32)\n        else:\n            robo.mover_continuo('B', 32)\n            robo.mover_continuo('C', 12)\n"
@@ -294,7 +294,7 @@
         }
       ],
       "feedback": {
-        "sensor": "Leia o sensor de cor (refletida) em loop.",
+        "sensor": "Leia a luz refletida pelo sensor de cor a cada repetição.",
         "zona": "Siga até a região leste do mapa de treino."
       },
       "skills": [
@@ -342,7 +342,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "jacare",
-        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: use ultrassom desvie e conclua o trecho.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.led('VERDE')\n    # TODO: ler ultrassom desviar andar e parar\n    time.sleep(0.2)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: use ultrassom desvie e conclua o trecho.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.led('VERDE')\n    # A fazer: ler ultrassom desviar andar e parar\n    time.sleep(0.2)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.definir_base('B', 'C')\n    robo.led('VERDE')\n    for _ in range(30):\n        d = robo.ler_sensor(4, p.MODO_ULTRASSONICO_CM)\n        if d < 20:\n            robo.mover_continuo('B', 30)\n            robo.mover_continuo('C', -10)\n            time.sleep(0.4)\n        else:\n            robo.mover_continuo('B', 30)\n            robo.mover_continuo('C', 30)\n        time.sleep(0.1)\n    robo.parar_base()\n",
@@ -350,7 +350,7 @@
       ],
       "dicas": [
         "Ultrassom na porta 4, modo 0 = cm. Se perto, curve ou recue.",
-        "Loop: ler distância → se < 20, girar; senão, seguir em frente."
+        "Leia a distância a cada repetição. Gire se for menor que 20 cm ou siga em frente se for maior ou igual."
       ],
       "limites": {
         "tempoSimMaxS": 40,

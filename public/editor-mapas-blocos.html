@@ -149,13 +149,13 @@
 </head>
 <body class="obr-refresh">
   <header>
-    <a class="obr-brand" href="../index.html" aria-label="jacarEV3 inicio"><img src="logo.png" alt="jacarEV3"></a>
+    <a class="obr-brand" href="../index.html" aria-label="Voltar para o início"><img src="logo.png" alt="jacarEV3"></a>
     <div>
       <h1>Editor por blocos OBR <span>· .jcrv3map v2</span></h1>
-      <span class="obr-header-status"><i></i> laboratorio aberto <b>/</b> editor visual</span>
+      <span class="obr-header-status"><i></i> laboratório aberto <b>/</b> editor visual</span>
     </div>
-    <nav>
-      <a href="sandbox.html">sandbox</a>
+    <nav aria-label="Navegação do editor por blocos">
+      <a href="sandbox.html">Laboratório Livre</a>
       <a href="editor-mapas.html">editor livre</a>
       <a href="../index.html">início</a>
     </nav>
@@ -192,7 +192,7 @@
         <canvas id="mapCanvas" width="960" height="720" aria-label="Grade modular OBR — área principal de edição"></canvas>
       </div>
       <!-- Webcam 3D: canto fixo, edição continua 100% na grade -->
-      <div class="preview3d-cam" title="Prévia 3D — arraste para orbitar, scroll para zoom">
+      <div class="preview3d-cam" title="Prévia 3D — arraste para girar a câmera e use a roda do mouse para aproximar ou afastar">
         <div class="cam-label">
           <span>Prévia 3D</span>
           <span class="live">● ao vivo</span>
@@ -247,7 +247,7 @@
         <button type="button" id="btnLoad">📂 Abrir .jcrv3map</button>
         <input id="fileIn" type="file" accept=".jcrv3map,.json" hidden>
         <button type="button" id="btnSave" class="primary">💾 Salvar .jcrv3map</button>
-        <button type="button" id="btnToIde">▶ Usar no Sandbox</button>
+        <button type="button" id="btnToIde">▶ Usar no Laboratório Livre</button>
       </div>
       <p class="hint">Atalhos: <kbd>R</kbd> girar · <kbd>Del</kbd> apagar · <kbd>Ctrl+Z</kbd> · arrastar para pintar</p>
     </aside>

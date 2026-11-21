@@ -49,7 +49,7 @@
       <div class="campaign-actions">
         <div class="campaign-xp-readout"><span>pontuação</span><strong><span id="campXp">0</span><small>XP</small></strong></div>
         <a class="campaign-action" href="#modules">trilha <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
-        <button type="button" id="campSandbox" class="campaign-action campaign-action--quiet">sandbox</button>
+        <button type="button" id="campSandbox" class="campaign-action campaign-action--quiet">Laboratório Livre</button>
         <button type="button" id="campInicio" class="campaign-action campaign-action--quiet">menu</button>
       </div>
     </header>
@@ -75,7 +75,7 @@
           <div class="campaign-mission-detail">
             <div id="campDialogo" class="camp-dialogo"></div>
             <div id="campObjetivos" class="camp-objetivos"></div>
-            <div class="camp-actions"><button type="button" id="campIniciar" class="principal" disabled>Abrir missão na IDE →</button></div>
+            <div class="camp-actions"><button type="button" id="campIniciar" class="principal" disabled>Iniciar missão na IDE →</button></div>
           </div>
         </div>
       </div>
@@ -99,7 +99,7 @@
     <footer class="campaign-footer">
       <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"/></svg>voltar para o início</a>
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12ZM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>aprenda fazendo · missão 01 de 04</span>
-      <span class="campaign-footer__code">OBR / OPEN LAB / 03</span>
+      <span class="campaign-footer__code">OBR / LABORATÓRIO DE ROBÓTICA</span>
     </footer>
   </section>
 </main>
@@ -177,7 +177,7 @@ function renderModulos() {
       fill.style.width = maxStars ? Math.min(100, sumStars / maxStars * 100) + '%' : '0%';
       track.appendChild(fill);
       const progressText = document.createElement('span');
-      progressText.textContent = 'Progresso ' + sumStars + '/' + maxStars + ' (pts rank)';
+      progressText.textContent = 'Progresso ' + sumStars + '/' + maxStars + ' pontos de classificação';
       progress.append(track, progressText);
       main.appendChild(progress);
     } else {
@@ -227,7 +227,7 @@ function renderLista() {
     li.innerHTML =
       '<span class="camp-missao-ordem">' + m.ordem + '</span>' +
       '<span class="camp-missao-titulo">' + m.titulo + '</span>' +
-      '<span class="camp-missao-st">' + (st === 'bloqueada' ? '🔒' : (info.rank ? ('Rank ' + info.rank) : '—')) + '</span>';
+      '<span class="camp-missao-st">' + (st === 'bloqueada' ? '🔒' : (info.rank ? ('Classificação ' + info.rank) : '—')) + '</span>';
     if (st !== 'bloqueada') li.onclick = () => selecionar(m.id);
     ul.appendChild(li);
   }
@@ -244,7 +244,7 @@ function selecionar(id) {
     '<p><strong>' + d.personagem + ':</strong> ' + d.texto + '</p>').join('');
   $('campDialogo').innerHTML = intro || '<p>Sem introdução.</p>';
   const objs = (m.objetivos || []).map((o) => {
-    let txt = o.id;
+    let txt = Campanha.rotuloObjetivo(o.id);
     if (o.tipo === 'dist_min') txt = 'Andar ≥ ' + o.cm + ' cm';
     if (o.tipo === 'api_usada') txt = 'Usar: ' + (o.metodos || []).join(', ');
     if (o.tipo === 'regiao') txt = 'Chegar na região marcada';
@@ -297,7 +297,7 @@ try {
   console.error(e);
   const err = $('campLoadErr');
   err.hidden = false;
-  err.textContent = 'Não foi possível carregar a campanha (JSON). Use Live Server / Pages. ' + e.message;
+  err.textContent = 'Não foi possível carregar a campanha (JSON). Abra a IDE em um servidor HTTP. ' + e.message;
 }
 </script>
 </body>

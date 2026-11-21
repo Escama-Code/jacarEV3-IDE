@@ -87,7 +87,7 @@ export function ordemApisNoCodigo(codigo) {
 function mensagemPadrao(obj, metricas) {
   switch (obj.tipo) {
     case 'codigo_alterado':
-      return 'Altere o código inicial: complete o TODO — não basta rodar o template.';
+      return 'Complete as tarefas indicadas no código inicial e execute o programa.';
     case 'api_usada':
       return `Faltou usar: ${(obj.metodos || []).join(', ')}.`;
     case 'dist_min':

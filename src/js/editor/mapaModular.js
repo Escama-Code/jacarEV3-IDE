@@ -890,7 +890,7 @@
       }
       if (e.key === 'Delete' || e.key === 'Backspace') {
         tool = '__apagar';
-        status('Modo apagar (Delete)');
+        status('Modo apagar (Del)');
       }
       if (e.key >= '0' && e.key <= '3') {
         nivelAtivo = Number(e.key);

@@ -1,4 +1,4 @@
-"""OBR array + verde + US — mapa: treino / padrao."""
+"""OBR com três sensores de cor, marcação verde e ultrassom — mapa: treino / padrao."""
 import time
 from jacarev3 import RoboEV3, protocolo as p
 

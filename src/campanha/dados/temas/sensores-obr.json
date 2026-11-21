@@ -10,7 +10,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "ev3",
-        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: leia refletida nas portas 1, 2 e 3 e imprima.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # TODO: tres leituras nas portas 1 2 e 3 + print\n    time.sleep(0.3)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: leia refletida nas portas 1, 2 e 3 e imprima.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # A fazer: tres leituras nas portas 1 2 e 3 + print\n    time.sleep(0.3)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    e = robo.ler_sensor(1, p.MODO_COR_REFLETIDA)\n    c = robo.ler_sensor(2, p.MODO_COR_REFLETIDA)\n    d = robo.ler_sensor(3, p.MODO_COR_REFLETIDA)\n    print(e, c, d)\n    time.sleep(0.2)\n"
@@ -60,7 +60,7 @@
         "sucesso": [
           {
             "personagem": "Instrutor",
-            "texto": "Array ok. Agora o ultrassom (porta 4)."
+            "texto": "Leituras dos sensores de cor concluídas. Agora use o ultrassom na porta 4."
           }
         ],
         "fracasso": [
@@ -80,7 +80,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "ev3",
-        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: meça a distancia no ultrassom porta 4 e imprima.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # TODO: ler porta 4 em cm e printar o valor\n    time.sleep(0.3)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: meça a distancia no ultrassom porta 4 e imprima.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # A fazer: ler a distância em cm na porta 4 e exibir com print\n    time.sleep(0.3)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    dist = robo.ler_sensor(4, p.MODO_ULTRASSONICO_CM)\n    print('cm:', dist)\n    time.sleep(0.3)\n"
@@ -148,7 +148,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "ev3",
-        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missao: feche e abra a garra motor A.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # TODO: girar motor A em graus nos dois sentidos\n    time.sleep(0.3)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3\nimport time\n\n# Missao: feche e abra a garra motor A.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # A fazer: girar motor A em graus nos dois sentidos\n    time.sleep(0.3)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3\nimport time\n\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    robo.girar_motor_graus('A', 90, 40)\n    time.sleep(0.2)\n    robo.girar_motor_graus('A', 90, -40)\n"
@@ -196,7 +196,7 @@
         "sucesso": [
           {
             "personagem": "Instrutor",
-            "texto": "Garra ok! Junte o array num seguidor simples."
+            "texto": "Garra pronta! Use os sensores de cor para seguir a linha."
           }
         ],
         "fracasso": [
@@ -216,7 +216,7 @@
         "cenario": "treino",
         "inicio": "padrao",
         "robo3d": "ev3",
-        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missao: seguidor com array 1-3; ande na linha.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # TODO: loop com sensores 1 e 3 e mover continuo\n    time.sleep(0.2)\n"
+        "codigoInicial": "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\n# Missão: siga a linha com os sensores de cor nas portas 1 a 3.\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    # A fazer: repetir a leitura dos sensores 1 e 3 e usar mover_continuo\n    time.sleep(0.2)\n"
       },
       "codigosReferencia": [
         "from jacarev3 import RoboEV3, protocolo as p\nimport time\n\nVEL = 28\nwith RoboEV3('00:16:53:64:F8:B8') as robo:\n    for _ in range(80):\n        e = robo.ler_sensor(1, p.MODO_COR_REFLETIDA)\n        d = robo.ler_sensor(3, p.MODO_COR_REFLETIDA)\n        erro = d - e\n        robo.mover_continuo('B', max(-100, min(100, int(VEL + 0.35 * erro))))\n        robo.mover_continuo('C', max(-100, min(100, int(VEL - 0.35 * erro))))\n        time.sleep(0.04)\n    robo.parar_motor('B')\n    robo.parar_motor('C')\n"
@@ -224,7 +224,7 @@
       "dicas": [
         "erro = leitura_direita - leitura_esquerda.",
         "Some o erro na velocidade de um motor e subtraia no outro.",
-        "time.sleep(0.04) no loop para o simulador avançar."
+        "Use time.sleep(0.04) a cada repetição para o simulador avançar."
       ],
       "limites": {
         "tempoSimMaxS": 20,
@@ -267,7 +267,7 @@
         "sucesso": [
           {
             "personagem": "Instrutor",
-            "texto": "Array em ação! Próximo módulo: leis de trânsito."
+            "texto": "Sensores de cor em ação! O próximo módulo ensina as leis de trânsito."
           }
         ],
         "fracasso": [

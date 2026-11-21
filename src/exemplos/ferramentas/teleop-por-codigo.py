@@ -1,12 +1,12 @@
-"""Teleop pelo código da IDE (Rodar script).
+"""Controle manual pelo código da IDE. Clique em Executar programa.
 
 WASD/setas = andar | Espaço = parar | E = apitar | Q/R = LED | Esc = sair
-Gamepad: stick/D-pad | B = parar | A = apitar | X/Y = LED | Start = sair
+Controle: analógico ou direcional | B = parar | A = apitar | X/Y = LED | Start = sair
 
-O await gamepadPonte.teleop(segundos, velocidade) inicia o modo ao vivo.
+O comando await gamepadPonte.teleop(segundos, velocidade) inicia o controle manual.
 """
 from js import gamepadPonte
 
-print("Teleop 90s pelo código — mexa WASD ou o controle")
+print("Controle manual por 90 s. Use WASD, as setas ou o controle.")
 await gamepadPonte.teleop(90, 45)
-print("fim do teleop")
+print("Controle manual encerrado.")
