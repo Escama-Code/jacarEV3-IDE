@@ -857,8 +857,8 @@ const cidadeEducativa = {
 
   // ============================================================
   // A Jornada de Jofre v4 — S.O.S. Pantanal
-  // 520 × 360 cm. Elementos naturais 3D são somente decorativos;
-  // a física e o ultrassônico consultam exclusivamente "caixas".
+  // 520 × 360 cm. Troncos, tocos, fauna e rochas da ambientação têm colisão física.
+  // O ultrassônico consulta os obstáculos de "caixas".
   // ============================================================
   const pantanalEcologico = {
     id: 'pantanalEcologico',
@@ -874,7 +874,7 @@ const cidadeEducativa = {
     },
 
     caixas: [
-      // Obstáculos físicos; somente estes participam das colisões e do ultrassônico.
+      // Obstáculos detectados pelo ultrassônico.
       // A rota serpenteia pela parte seca antes de atravessar a rodovia.
       { nome: 'Árvore Derrubada (Centro)', x: 127, y: 148, w: 20, h: 17,
         altura: 12, cor: '#4c3527', modelo: 'troncoQueimado' },
@@ -956,8 +956,7 @@ const cidadeEducativa = {
       }
     ],
 
-    // A posição das decorações é em cm. Apenas a lista "caixas"
-    // participa de colisões e leituras de ultrassônico.
+    // A posição da ambientação é em cm.
     // Elementos ficam fora da faixa de 4 cm lida pelo sensor.
     ambientacao3d: [
       // Região seca: madeira chamuscada, árvores mortas, clareiras e fumaça.
@@ -978,7 +977,7 @@ const cidadeEducativa = {
       { tipo: 'rochas', x: 129, y: 212, escala: 0.92 },
       { tipo: 'rochas', x: 181, y: 337, escala: 0.83 },
       { tipo: 'rochas', x: 17, y: 343, escala: 0.82 },
-      // v5: árvores secas adicionais, decoração sem colisão.
+      // v5: árvores secas adicionais.
       { tipo: 'arvoreSeca', x: 24, y: 336, escala: 0.85 },
       { tipo: 'arvoreSeca', x: 195, y: 178, escala: 0.85 },
       { tipo: 'arvoreSeca', x: 112, y: 95, escala: 0.85 },
@@ -1057,7 +1056,7 @@ const cidadeEducativa = {
       { tipo: 'capivara', x: 485, y: 285, escala: 0.86, rotacao: -0.55 },
       { tipo: 'garca', x: 421, y: 85, escala: 1.05 },
       { tipo: 'garca', x: 503, y: 280, escala: 0.87 },
-      // v5: fauna do Pantanal, somente visual.
+      // Fauna do Pantanal.
       { tipo: 'tuiuiu', x: 413, y: 69, escala: 0.92 },
       { tipo: 'tuiuiu', x: 435, y: 136, escala: 0.92 },
       { tipo: 'araraAzul', x: 421, y: 189, escala: 0.83 },
@@ -1289,6 +1288,29 @@ const cidadeEducativa = {
       ctx.restore();
     }
   };
+
+  // Círculos locais em cm, baseados nos volumes que o EV3 alcança nos modelos 3D.
+  const volumesPantanal = {
+    arvoreSeca: [[0, 0, 2]],
+    arvoreVerde: [[0, 0, 2.1]],
+    tocoQueimado: [[0, 0, 4.6], [4.65, -1.45, 1.1], [5.95, -1.98, 0.9]],
+    rochas: [[-4, 0, 4.1], [1.6, 2.5, 5.5], [6, -1.8, 3.7]],
+    capivara: [[-3.4, 0, 3.2], [0, 0, 3.3], [3.4, 0, 3.2], [5.8, 0, 3.05], [8.8, 0, 2]],
+    garca: [[0, 0, 2.1], [-1.25, 0, 1.45], [1.25, 0, 1.45]],
+    tuiuiu: [[-0.5, -1.7, 0.85], [-0.5, 1.7, 0.85], [1.5, -1.7, 1.75], [1.5, 1.7, 1.75]],
+    araraAzul: [[0, 0, 3.3], [-1.1, -3.4, 2.3], [-1.1, 3.4, 2.3], [-2, 0, 1], [-3, 1, 0.75]],
+    cervoPantaneiro: [[-4.1, -2.2, 1.6], [-4.1, 2.45, 1.6], [5.3, -2.2, 1.6], [5.3, 2.45, 1.6]],
+  };
+  pantanalEcologico.colisoresAmbientacao = pantanalEcologico.ambientacao3d.flatMap((obj) => {
+    const { tipo, x, y, escala = 1, rotacao = 0 } = obj;
+    const c = Math.cos(rotacao), s = Math.sin(rotacao);
+    return (volumesPantanal[tipo] || []).map(([dx, dy, raio]) => ({
+      tipo,
+      x: x + escala * (dx * c + dy * s),
+      y: y + escala * (-dx * s + dy * c),
+      raio: escala * raio,
+    }));
+  });
 
   // =========================================================================
   // REGISTRO DOS MAPAS: Adicione a variável do seu mapa aqui na lista

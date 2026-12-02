@@ -133,10 +133,9 @@ function renderModulos() {
     const liberado = Campanha.temaLiberado(s, tema, temas, Campanha.MISSOES);
     const completo = Campanha.temaCompleto(s, tema.id, Campanha.MISSOES);
     const missoes = Campanha.MISSOES.filter((m) => m.temaId === tema.id);
-    let sumStars = 0, maxStars = missoes.length * 4;
+    let sumStars = 0, maxStars = missoes.length * Campanha.CRITERIOS_ESTRELAS.length;
     for (const m of missoes) {
-      const rk = s.missoes[m.id]?.rank;
-      sumStars += rk ? ({ C: 1, B: 2, A: 3, S: 4 }[rk] || 0) : (s.missoes[m.id]?.estrelas || 0);
+      sumStars += Math.min(Campanha.CRITERIOS_ESTRELAS.length, s.missoes[m.id]?.estrelas || 0);
     }
     const card = document.createElement('button');
     card.type = 'button';
@@ -220,14 +219,14 @@ function renderLista() {
   for (const m of missoes) {
     const st = Campanha.statusMissao(s, m.id, primeira);
     const info = s.missoes[m.id] || {};
-    const n = info.estrelas || 0;
+    const n = Math.min(Campanha.CRITERIOS_ESTRELAS.length, info.estrelas || 0);
     const li = document.createElement('li');
     li.className = 'camp-missao ' + st;
     li.dataset.id = m.id;
     li.innerHTML =
       '<span class="camp-missao-ordem">' + m.ordem + '</span>' +
       '<span class="camp-missao-titulo">' + m.titulo + '</span>' +
-      '<span class="camp-missao-st">' + (st === 'bloqueada' ? '🔒' : (info.rank ? ('Rank ' + info.rank) : '—')) + '</span>';
+      '<span class="camp-missao-st">' + (st === 'bloqueada' ? '🔒' : (n ? n + '/3 ★ · Rank ' + (info.rank || '—') : '—')) + '</span>';
     if (st !== 'bloqueada') li.onclick = () => selecionar(m.id);
     ul.appendChild(li);
   }

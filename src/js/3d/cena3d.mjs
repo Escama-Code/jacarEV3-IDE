@@ -268,7 +268,7 @@ function construirBloco(b) {
 
 /**
  * Ambientação procedural exclusiva de Jofre.
- * São props visuais, sem colisão nem interferência nos pixels do sensor.
+ * Árvores, tocos, rochas e fauna têm colisores definidos no cenário.
  * Madeiras, pedras, animais e vegetação são geometrias autorais Three.js.
  */
 function construirAmbientacaoPantanal(cen) {
@@ -421,7 +421,6 @@ function construirAmbientacaoPantanal(cen) {
   }
 
   // Fauna pantaneira autoral — geometrias procedurais sem modelos externos.
-  // Os animais são decorativos: não entram em cen.caixas nem na física.
   function tuiuiu() {
     const g = new THREE.Group();
     const penas = matC(0xf0eee6), negro = matC(0x292c30);
@@ -863,19 +862,54 @@ export function criarVista(container, { cenario, tapete, renderer: rInjetado = n
     if (alt != null && isFinite(alt)) S.seguirAlt = Math.max(5, Math.min(80, +alt));
     S.snap = true;
   }
+  const desejada = new THREE.Vector3(), alvo = new THREE.Vector3();
   function atualizarCamera() {
     if (S.modo === 'seguir' && S.ultimo) {                          // câmera de perseguição atrás do robô
       const { x, y, th } = S.ultimo, fx = Math.cos(th), fz = Math.sin(th);
       const altura = S.ultimo.z || 0;
       const d = S.seguirDist || 30, h = S.seguirAlt || 20;
-      const desejada = new THREE.Vector3(x - fx * d, altura + h, y - fz * d);
-      const alvo = new THREE.Vector3(x + fx * 8, altura + 3, y + fz * 8);
+      desejada.set(x - fx * d, altura + h, y - fz * d);
+      alvo.set(x + fx * 8, altura + 3, y + fz * 8);
       camera.up.set(0, 1, 0);
       if (S.snap) { camera.position.copy(desejada); S.alvoCam.copy(alvo); S.snap = false; }
       else { camera.position.lerp(desejada, 0.12); S.alvoCam.lerp(alvo, 0.2); }
       camera.lookAt(S.alvoCam);
     } else if (S.modo === 'livre') controls.update();
   }
+  // As malhas são reaproveitadas quando o robô muda de pose ou de modelo.
+  const geometriaFeixe = new THREE.ConeGeometry(1, 1, 32, 1, true);
+  geometriaFeixe.rotateX(-Math.PI / 2);
+  geometriaFeixe.translate(0, 0, 0.5);
+  const feixeSensor = new THREE.Mesh(geometriaFeixe, new THREE.MeshBasicMaterial({
+    transparent: true, opacity: 0.27, depthWrite: false, side: THREE.DoubleSide,
+  }));
+  const luzSensorCor = new THREE.Mesh(new THREE.SphereGeometry(1.2, 16, 8),
+    new THREE.MeshBasicMaterial({ toneMapped: false, depthTest: false, depthWrite: false, transparent: true }));
+  const contornoSensorCor = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.55, 24).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, depthWrite: false, transparent: true }));
+  contornoSensorCor.renderOrder = 9;
+  luzSensorCor.renderOrder = 10;
+  luzSensorCor.scale.y = 0.55;
+  feixeSensor.visible = luzSensorCor.visible = contornoSensorCor.visible = false;
+  scene.add(feixeSensor, contornoSensorCor, luzSensorCor);
+
+  function aplicarSensores(sensor, zRobo) {
+    luzSensorCor.visible = contornoSensorCor.visible = !!sensor;
+    const alcance = sensor?.alcance ?? sensor?.distancia;
+    feixeSensor.visible = alcance > 0;
+    if (!sensor) return;
+    const raio = Math.tan(sensor.abertura) * alcance;
+    feixeSensor.position.set(sensor.x, zRobo + 3, sensor.y);
+    feixeSensor.rotation.y = Math.PI / 2 - sensor.th;
+    feixeSensor.scale.set(raio, raio * 0.24, alcance);
+    feixeSensor.material.color.set(sensor.feixe);
+    const altura = S.cen?.alturaEm?.(sensor.corX, sensor.corY)
+      ?? globalThis.Cenarios?.alturaEm(S.cen, sensor.corX, sensor.corY) ?? zRobo;
+    contornoSensorCor.position.set(sensor.corX, altura + 0.5, sensor.corY);
+    luzSensorCor.position.set(sensor.corX, altura + 0.5, sensor.corY);
+    luzSensorCor.material.color.set(sensor.cor);
+  }
+
   function aplicar(est) {
     if (!est) return;
     // SEMPRE consulta o terreno (rampas clássicas e mapas modulares).
@@ -902,6 +936,7 @@ export function criarVista(container, { cenario, tapete, renderer: rInjetado = n
 
     S.ultimo = { ...est, z: ts.z, pitch: ts.pitch, roll: ts.roll };
     if (S.rig) aplicarEstado(S.rig, S.ultimo);
+    aplicarSensores(est.sensores, ts.z);
   }
   function desenhar() {
     // CanvasTexture só atualiza na GPU quando needsUpdate é ativado.

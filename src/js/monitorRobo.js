@@ -54,7 +54,7 @@
   }
 
   function leituraSensor(sim, x, y, th, t) {
-    let refletida = null, cor = null;
+    let refletida = null, cor = null, codigoCor = null;
     try {
       if (typeof sim.refletidaEm === 'function') {
         refletida = numero(sim.refletidaEm(x, y, th, t), NaN);
@@ -63,11 +63,12 @@
     } catch (_) {}
     try {
       if (typeof sim.corEm === 'function') {
-        const cod = Number(sim.corEm(x, y, th, t));
-        cor = NOMES_COR[cod] || (Number.isFinite(cod) ? `Código ${cod}` : null);
+        codigoCor = Number(sim.corEm(x, y, th, t));
+        cor = NOMES_COR[codigoCor] || (Number.isFinite(codigoCor) ? `Código ${codigoCor}` : null);
       }
     } catch (_) {}
-    return { refletida, cor };
+    const distancia = sim.ultrassonico?.(x, y, th);
+    return { refletida, cor, codigoCor, distancia };
   }
 
   function estadoEm(sim, tempo) {
@@ -79,7 +80,12 @@
     const grausPorPct = numero(sim.cfg?.grausPorPct, 10) || 10;
     const b = velocidadeMotor(frames, indice, 5, grausPorPct);
     const c = velocidadeMotor(frames, indice, 6, grausPorPct);
-    return { t, x, y, th, motorB: b, motorC: c, movimento: movimento(b, c),
+    let led = 'DESLIGADO';
+    for (const evento of sim.eventos || []) {
+      if (evento.t > tempo) break;
+      if (evento.tipo === 'led') led = evento.cor;
+    }
+    return { t, x, y, th, led, motorB: b, motorC: c, movimento: movimento(b, c),
       ...leituraSensor(sim, x, y, th, tempo) };
   }
 
@@ -88,7 +94,7 @@
     const b = sim.motores?.B, c = sim.motores?.C;
     const vel = (m) => m?.modo === 'ocioso' ? 0 : numero(m?.v);
     const vb = vel(b), vc = vel(c);
-    return { t: numero(sim.t), motorB: vb, motorC: vc,
+    return { t: numero(sim.t), led: sim.led, motorB: vb, motorC: vc,
       movimento: movimento(vb, vc),
       ...leituraSensor(sim, sim.x, sim.y, sim.th, sim.t) };
   }
@@ -96,8 +102,8 @@
   function criar(els) {
     let aba = 'monitor';
     const { abaEducacao, abaMonitor, abaBytes, painelEducacao, painelMonitor, painelBytes,
-      movimento: elMovimento, tempo: elTempo, cor: elCor,
-      refletida: elRefletida, motorB: elB, motorC: elC, vazio } = els;
+      movimento: elMovimento, tempo: elTempo, cor: elCor, amostra,
+      refletida: elRefletida, distancia: elDistancia, led: elLed, motorB: elB, motorC: elC, vazio } = els;
 
     function mudarAba(proxima) {
       const permitidas = ['monitor', 'educacao', 'bytes'];
@@ -126,7 +132,10 @@
         elMovimento.textContent = 'Aguardando execução';
         elTempo.textContent = '—';
         elCor.textContent = '—';
+        if (amostra) amostra.style.backgroundColor = '';
         elRefletida.textContent = '—';
+        if (elDistancia) elDistancia.textContent = '—';
+        if (elLed) elLed.textContent = 'Desligado';
         elB.textContent = '—';
         elC.textContent = '—';
         return;
@@ -135,8 +144,11 @@
       elMovimento.textContent = estado.movimento;
       elTempo.textContent = fmt(estado.t, 1) + ' s';
       elCor.textContent = estado.cor ?? 'Indisponível';
+      if (amostra) amostra.style.backgroundColor = RaioXSensores.cores[estado.codigoCor] || '';
       elRefletida.textContent = estado.refletida === null
         ? 'Indisponível' : fmt(estado.refletida, 1);
+      if (elDistancia) elDistancia.textContent = Number.isFinite(estado.distancia) ? fmt(estado.distancia, 1) + ' cm' : '—';
+      if (elLed) elLed.textContent = (estado.led || 'DESLIGADO').toLowerCase().replaceAll('_', ' ').replace('ambar', 'âmbar');
       elB.textContent = fmt(estado.motorB, 0) + '%';
       elC.textContent = fmt(estado.motorC, 0) + '%';
     }

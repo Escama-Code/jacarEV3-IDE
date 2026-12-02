@@ -63,3 +63,63 @@ body.mission-refresh .camp-dialogo,body.mission-refresh .camp-objetivos { border
   .mission-topbar__tools #gpStatus { display: none; }
   body.mission-refresh > main { width: calc(100% - 34px); padding-top: 14px; }
 }
+
+.mission-refresh #btnSensores[aria-pressed="true"] {
+  color: var(--acc);
+  border-color: var(--acc-deep);
+}
+.telemetria-live {
+  margin-block: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--txt);
+}
+.telemetria-live > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--borda);
+  background: transparent;
+  color: var(--acc);
+  font: 12px var(--font-mono);
+}
+.telemetria-live h3 { margin: 0; font: inherit; }
+.telemetria-live dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.telemetria-live dt { color: var(--txt-muted); font-size: var(--fs-xs); }
+.telemetria-live dd { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; font: 13px var(--font-mono); }
+#telemetriaAmostra { width: 12px; height: 12px; flex: 0 0 12px; border: 1px solid var(--txt-muted); border-radius: 50%; }
+#telemetriaLed { text-transform: capitalize; }
+.camp-criterios { display: grid; gap: 5px; margin: 6px 0 10px; padding: 0; list-style: none; }
+.camp-criterios strong { color: var(--acc); }
+.camp-criterios small { display: block; color: var(--txt-muted); }
+.mission-refresh .camp-resultado-float { max-height: calc(100dvh - 32px); overflow: auto; }
+
+.mission-refresh #campPainelMissao {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  font-size: var(--fs-sm);
+}
+.mission-refresh #campPainelMissao h3,
+.mission-refresh #campPainelMissao h4,
+.mission-refresh #campResultado h4 { margin: 0 0 6px; }
+.mission-refresh #campPainelMissao .dica-box {
+  margin-top: 8px;
+  padding: 8px;
+  border-left: 2px solid var(--acc);
+}
+
+@media (max-width: 620px) {
+  .mission-refresh .hud-campanha { width: 92vw; flex-wrap: wrap; gap: 5px; }
+  .mission-refresh .hud-left,
+  .mission-refresh .hud-right { flex-wrap: wrap; gap: 6px; }
+}

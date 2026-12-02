@@ -227,12 +227,20 @@ function checarObjetivo(obj, sim, m, codigo) {
   }
 }
 
+export const CRITERIOS_ESTRELAS = [
+  'Cumprir todos os objetivos obrigatórios da missão.',
+  'Concluir sem colidir nem cruzar uma faixa de semáforo no vermelho, quando houver.',
+  'Executar pelo menos uma leitura de sensor no Python durante a tentativa.',
+];
+
 export function avaliar(sim, codigo, missao) {
   const metricas = {
     tempoSim: sim?.t || 0,
     dist: sim?.dist || 0,
     pacotes: (sim?.pacotes || []).length,
     colisoes: sim?.colisoes || 0,
+    avancosNoVermelho: sim?.avancosNoVermelho || 0,
+    leiturasSensores: sim?.leiturasSensores || 0,
     apiUsada: detectarApis(codigo || ''),
     x: sim?.x ?? 0,
     y: sim?.y ?? 0,
@@ -272,6 +280,9 @@ export function avaliar(sim, codigo, missao) {
     tempoSim: metricas.tempoSim,
   });
 
+  const seguro = metricas.colisoes === 0 && metricas.avancosNoVermelho === 0;
+  const criteriosEstrelas = [ok, ok && seguro, ok && seguro && metricas.leiturasSensores > 0];
+
   const feedback = gerarFeedback(missao, objetivos, metricas);
   const skillsGanhas = ok ? [...(missao.skills || [])] : [];
 
@@ -281,14 +292,15 @@ export function avaliar(sim, codigo, missao) {
 
   return {
     ok,
-    estrelas: score.estrelas,
+    estrelas: criteriosEstrelas.filter(Boolean).length,
+    criteriosEstrelas,
     rank: score.rank,
     rankLabel: score.rankLabel,
     objetivos,
     metricas,
     codigo: codigo || '',
     similaridade: score.similaridade,
-    maxEstrelas: score.maxEstrelas,
+    maxEstrelas: CRITERIOS_ESTRELAS.length,
     indiceReferencia: score.indiceReferencia,
     feedback,
     skillsGanhas,
@@ -306,7 +318,7 @@ export function aplicarResultado(save, missao, resultado) {
       : prev.status === 'concluida'
         ? 'concluida'
         : 'disponivel',
-    estrelas: Math.max(prev.estrelas || 0, resultado.estrelas || 0),
+    estrelas: Math.min(CRITERIOS_ESTRELAS.length, Math.max(prev.estrelas || 0, resultado.estrelas || 0)),
     rank: (function () {
       const ordem = { C: 1, B: 2, A: 3, S: 4 };
       const a = ordem[prev.rank] || 0;

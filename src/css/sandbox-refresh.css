@@ -106,3 +106,26 @@ body.sandbox-refresh.modo-campanha .sandbox-refresh__intro { display: none; }
   body.sandbox-refresh > main { width: calc(100% - 36px); padding-bottom: 20px; }
   body.sandbox-refresh .painel { padding: 13px; }
 }
+
+.sandbox-refresh #btnSensores[aria-pressed="true"] {
+  color: var(--acc);
+  border-color: var(--acc-deep);
+}
+
+.monitor-robo-cor { display: flex; align-items: center; gap: 6px; }
+#monitorAmostra {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border: 1px solid var(--txt-muted);
+  border-radius: 50%;
+}
+#monitorLed { text-transform: capitalize; }
+
+.reproducao-sim #btnPlay { min-inline-size: 7.25rem; }
+.reproducao-sim #btnTeleop { min-inline-size: 7.75rem; }
+.reproducao-sim .relogio-sim {
+  min-inline-size: 22ch;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -240,18 +240,19 @@ with RoboEV3("00:16:53:64:F8:B8") as robo:
         return girar(90)
 
     def desvio_segundo():
-        """ESQUERDA -> RETO -> DIREITA -> RETO; se houver novo obstáculo,
-        DIREITA e pequeno deslocamento; caso contrário, procurar a linha.
-        """
+        """Contorna o obstáculo pela esquerda e passa entre as pedras e o tronco."""
         print("ETAPA 3: segundo obstáculo detectado; contorno pela esquerda.")
         parar()
         if not girar(-90): return False
-        resultado = avancar_cm(32, checar_obstaculo=True)
+        resultado = avancar_cm(34, checar_obstaculo=True)
         if resultado == "obstaculo":
             print("DESVIO 2: bloqueio na primeira manobra; parada segura.")
             return False
         if resultado != "feito": return False
-        if not girar(90): return False
+        # Passe entre as pedras e o tronco antes de retomar o rumo anterior.
+        if not girar(52): return False
+        if avancar_cm(34, checar_obstaculo=True) != "feito": return False
+        if not girar(38): return False
         resultado = avancar_cm(51, checar_obstaculo=True)
         if resultado == "obstaculo" or not livre():
             print("DESVIO 2: novo obstáculo; virando à direita.")

@@ -83,7 +83,7 @@
     .monitor-robo-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
 </style>
-<link rel="stylesheet" href="../src/css/sandbox-refresh.css">
+<link rel="stylesheet" href="../src/css/sandbox-refresh.css?v=playback-v1">
 </head>
 <body class="sandbox-refresh">
 
@@ -214,6 +214,7 @@
     <h2>Arena virtual</h2>
     <div class="linha" style="margin:0 0 8px">
       <div class="seg"><button id="btn2d" class="ativo">2D</button><button id="btn3d" disabled title="carregando Three.js…">3D</button></div>
+      <button type="button" id="btnSensores" title="Mostrar ou ocultar os sensores" aria-pressed="false">Raio-X</button>
       <select id="cenario" title="Cenário"></select>
       <button id="btnCarregarArena" type="button" title="Importar arquivo .sArena do sBotics">📂 Importar .sArena</button>
       <button id="btnEditorMapasPage" type="button" title="Editor livre (traço e objetos)">✏️ Editor livre</button>
@@ -268,7 +269,9 @@
           <output id="monitorTempo">—</output>
         </div>
         <div class="monitor-robo-cards">
-          <div class="monitor-robo-valor"><small>Cor · porta 3</small><strong id="monitorCor">—</strong></div>
+          <div class="monitor-robo-valor"><small>Cor · porta 3</small><span class="monitor-robo-cor"><i id="monitorAmostra" aria-hidden="true"></i><strong id="monitorCor">—</strong></span></div>
+          <div class="monitor-robo-valor"><small>Ultrassônico · porta 4</small><strong id="monitorDistancia">—</strong></div>
+          <div class="monitor-robo-valor"><small>LED do brick</small><strong id="monitorLed">Desligado</strong></div>
           <div class="monitor-robo-valor"><small>Luz refletida</small><strong id="monitorRefletida">—</strong></div>
           <div class="monitor-robo-valor"><small>Motor B · esquerda</small><strong id="monitorMotorB">—</strong></div>
           <div class="monitor-robo-valor"><small>Motor C · direita</small><strong id="monitorMotorC">—</strong></div>
@@ -277,11 +280,11 @@
         <p class="monitor-robo-nota">No replay, as velocidades são estimadas pelos encoders; no Teleop, são os comandos atuais. Cor e luz são medidas no ponto virtual do sensor. Este painel não interpreta o código Python.</p>
       </div>
     </section>
-    <div class="linha">
+    <div class="linha reproducao-sim">
       <button id="btnPlay" disabled>▶ Reproduzir</button>
       <button type="button" id="btnTeleop" title="WASD ou gamepad — ao vivo">🎮 Teleop</button>
-      <input id="slider" type="range" min="0" max="1000" value="0" disabled>
-      <select id="vel"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <input id="slider" aria-label="Posição na reprodução" type="range" min="0" max="1000" value="0" disabled>
+      <select id="vel" aria-label="Velocidade da reprodução"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
       <output id="tempoPlayback" class="relogio-sim" aria-live="off" title="Relógio da reprodução em segundos simulados: tempo atual / duração real calculada pelo programa">0,0 / 0,0 s simulados</output>
       <label><input id="som" type="checkbox" checked> som</label>
     </div>
@@ -382,8 +385,9 @@ def executar(codigo: str, limite_s: float = 300.0) -> str:
         relogio._checar()
 
     ConexaoNavegador.enviar = enviar_com_limite
+    escopo = {'__name__': '__main__'}
     try:
-        exec(compile(codigo, '<seu_script.py>', 'exec'), {'__name__': '__main__'})
+        exec(compile(codigo, '<seu_script.py>', 'exec'), escopo)
     except TempoVirtualEsgotado as e:
         print(f"[simulador] {e}")
         resultado = 'limite'
@@ -393,6 +397,9 @@ def executar(codigo: str, limite_s: float = 300.0) -> str:
     finally:
         time.sleep, time.time, time.monotonic, _robo.ConexaoBluetooth = originais
         ConexaoNavegador.enviar = envio_original
+    alerta = escopo.get('DISTANCIA_ALERTA')
+    if type(alerta) in (int, float) and 0 <= alerta <= sys.float_info.max:
+        js.ev3Ponte.definirAlcanceAlerta(float(alerta))
     return resultado
 </script>
 
@@ -441,7 +448,8 @@ def descrever_api() -> str:
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
 
 <!-- 1. Carrega os cenários do arquivo JS externo -->
-<script src="../src/js/cenarios.js?v=cidade-v3"></script>
+<script src="../src/js/cenarios.js?v=jofre-ambientacao-v2"></script>
+<script src="../src/js/raioXSensores.js?v=jofre-alerta-v1"></script>
 <script src="../src/js/editor/mapaEditorCore.js"></script>
 <script src="../src/js/editor/mapaEditor.js"></script>
 <script src="../src/js/exemplos/biblioteca.js"></script>
@@ -519,6 +527,22 @@ const _Cen = (typeof Cenarios !== 'undefined') ? Cenarios : require('./cenarios.
 const CENARIOS = _Cen.lista;
 const STRIDE = 8;
 
+// Projeção do EV3 no plano, com a frente em +x e o eixo das rodas na origem.
+const SEMILARGURA_EV3 = 7.65; // Inclui a ponta do cubo (7,63 cm no modelo 3D).
+const PEGADA_EV3 = [
+  { x: -7.45, y: -1.5, w: 1.45, h: 3 }, // rodízio traseiro
+  { x: -7, y: -5, w: 14, h: 10 }, // chassi
+  { x: -3, y: -SEMILARGURA_EV3, w: 6, h: SEMILARGURA_EV3 - 5 }, // roda B
+  { x: -3, y: 5, w: 6, h: SEMILARGURA_EV3 - 5 }, // roda C
+  { x: 7, y: -3.5, w: 3.8, h: 7 }, // ultrassônico e garra dianteira
+];
+
+function circuloTocaCaixa(x, y, raio, caixa) {
+  const cx = Math.max(caixa.x, Math.min(x, caixa.x + caixa.w));
+  const cy = Math.max(caixa.y, Math.min(y, caixa.y + caixa.h));
+  return (x - cx) ** 2 + (y - cy) ** 2 < raio ** 2;
+}
+
 class SimEV3 {
   constructor(cenario = 'treino', cfg = {}) {
     this.cfg = Object.assign({
@@ -571,10 +595,17 @@ class SimEV3 {
     const nx = this.x + ds * Math.cos(this.th + dth / 2);
     const ny = this.y + ds * Math.sin(this.th + dth / 2);
 
-    let px = nx, py = ny;
-    if (this._colide(px, py)) { if (!this._colide(nx, this.y)) py = this.y; else if (!this._colide(this.x, ny)) px = this.x; else { px = this.x; py = this.y; } }
+    let px = nx, py = ny, th = this.th + dth;
+    if (this._colide(px, py, th)) {
+      if (!this._colide(nx, this.y, th)) py = this.y;
+      else if (!this._colide(this.x, ny, th)) px = this.x;
+      else {
+        px = this.x; py = this.y;
+        if (dth && this._colideAmbientacao(px, py, th)) th = this.th;
+      }
+    }
     this.dist += Math.hypot(px - this.x, py - this.y); this.x = px; this.y = py;
-    this.th += dth; this.t += h;
+    this.th = th; this.t += h;
     this._gravar();
   }
 
@@ -583,7 +614,7 @@ class SimEV3 {
     this.frames.push(this.t, this.x, this.y, this.th, M.A.enc, M.B.enc, M.C.enc, M.D.enc);
   }
 
-  _colide(x, y) {
+  _colide(x, y, th = this.th) {
     const r = this.cfg.raio;
     if (x < r || y < r || x > this.cen.w - r || y > this.cen.h - r) return true;
     if (typeof this.cen.solidoEm === 'function') {
@@ -597,10 +628,22 @@ class SimEV3 {
     }
     if (typeof this.cen.podeTransitar === 'function' &&
         !this.cen.podeTransitar(this.x, this.y, x, y)) return true;
-    return this.cen.caixas.some((b) => {
-      const cx = Math.max(b.x, Math.min(x, b.x + b.w)), cy = Math.max(b.y, Math.min(y, b.y + b.h));
-      return Math.hypot(x - cx, y - cy) < r;
-    });
+    return this.cen.caixas.some((b) => circuloTocaCaixa(x, y, r, b))
+      || this._colideAmbientacao(x, y, th);
+  }
+
+  _colideAmbientacao(x, y, th) {
+    if (!this.cen.colisoresAmbientacao) return false;
+    const c = Math.cos(th), s = Math.sin(th);
+    for (const volume of this.cen.colisoresAmbientacao) {
+      const dx = volume.x - x, dy = volume.y - y;
+      // A pegada inteira cabe num raio de 11,5 cm.
+      if (dx ** 2 + dy ** 2 > (11.5 + volume.raio) ** 2) continue;
+      const frente = dx * c + dy * s;
+      const lado = -dx * s + dy * c;
+      if (PEGADA_EV3.some((b) => circuloTocaCaixa(frente, lado, volume.raio, b))) return true;
+    }
+    return false;
   }
 
   concluirComandos(maxS = 30) {
@@ -614,7 +657,8 @@ class SimEV3 {
     // Fonte da verdade: a cor do piso no instante da simulação.
     // Não usar um Canvas estático: o mesmo tapete alimenta o sensor e o 3D.
     _Cen.atualizarTapete?.(this.cen, this.tapete, tempoS);
-    const sx = x + 5.5 * Math.cos(th), sy = y + 5.5 * Math.sin(th);
+    const frente = RaioXSensores.frenteCor;
+    const sx = x + frente * Math.cos(th), sy = y + frente * Math.sin(th);
     return this.cfg.amostragem === 'pixel' ? _Cen.lerPixel(this.tapete, sx, sy) : _Cen.lerArea(this.tapete, sx, sy, this.cfg.raioSensorCm);
   }
 
@@ -622,12 +666,14 @@ class SimEV3 {
   corEm(x, y, th, tempoS = this.t) { const [r, g, b] = this.rgbEm(x, y, th, tempoS); return _Cen.classificarCor(r, g, b); }
   refletida() { return this.refletidaEm(this.x, this.y, this.th); }
 
-  ultrassonico() {
-    const ox = this.x + 7 * Math.cos(this.th), oy = this.y + 7 * Math.sin(this.th);
+  ultrassonico(x = this.x, y = this.y, th = this.th, { incluirAmbientacao = false } = {}) {
+    const frente = RaioXSensores.frenteUltrassom;
+    const ox = x + frente * Math.cos(th), oy = y + frente * Math.sin(th);
     let best = 255;
     const caixas = this.cen.caixas;
+    const volumes = incluirAmbientacao ? this.cen.colisoresAmbientacao : null;
     for (let k = -3; k <= 3; k++) {
-      const a = this.th + k * (15 * Math.PI / 180) / 3, dx = Math.cos(a), dy = Math.sin(a);
+      const a = th + k * RaioXSensores.abertura / 3, dx = Math.cos(a), dy = Math.sin(a);
       const hit = (x0, y0, x1, y1) => {
         let tmin = 0, tmax = Infinity;
         for (const [o, dd, lo, hi] of [[ox, dx, x0, x1], [oy, dy, y0, y1]]) {
@@ -638,6 +684,18 @@ class SimEV3 {
         return tmin;
       };
       for (const b of caixas) best = Math.min(best, hit(b.x, b.y, b.x + b.w, b.y + b.h));
+      if (volumes) {
+        for (const { x: cx, y: cy, raio } of volumes) {
+          const vx = cx - ox, vy = cy - oy;
+          const projecao = vx * dx + vy * dy;
+          if (projecao < -raio || projecao > best + raio) continue;
+          const lateral = vx * dy - vy * dx;
+          const corda = raio ** 2 - lateral ** 2;
+          if (corda < 0) continue;
+          const meiaCorda = Math.sqrt(corda);
+          if (projecao + meiaCorda >= 0) best = Math.min(best, projecao - meiaCorda);
+        }
+      }
       const ts = [];
       if (dx > 1e-9) ts.push((this.cen.w - ox) / dx); if (dx < -1e-9) ts.push(-ox / dx);
       if (dy > 1e-9) ts.push((this.cen.h - oy) / dy); if (dy < -1e-9) ts.push(-oy / dy);
@@ -827,7 +885,7 @@ const Sugestoes = (() => {
 </script>
 
 <script type="module">
-import '../src/js/3d/cena3d.mjs?v=ui-camera-v1';
+import '../src/js/3d/cena3d.mjs?v=jofre-alerta-v1';
 import * as Campanha from '../src/campanha/index.mjs';
 window.Campanha = Campanha;
 // Sandbox: campanha opcional (não bloqueia)
@@ -837,7 +895,7 @@ if (Campanha.initCampanha) {
 window.dispatchEvent(new Event('campanha-pronta'));
 </script>
 
-<script src="../src/js/monitorRobo.js?v=monitor-robo-atualizado-1"></script>
+<script src="../src/js/monitorRobo.js?v=monitor-robo-atualizado-2"></script>
 <script>
 'use strict';
 const $ = (id) => document.getElementById(id);
@@ -849,7 +907,10 @@ const MonitorRobo = JacarMonitorRobo.criar({
   movimento: $('monitorMovimento'),
   tempo: $('monitorTempo'),
   cor: $('monitorCor'),
+  amostra: $('monitorAmostra'),
   refletida: $('monitorRefletida'),
+  distancia: $('monitorDistancia'),
+  led: $('monitorLed'),
   motorB: $('monitorMotorB'),
   motorC: $('monitorMotorC'),
   vazio: $('monitorVazio'),
@@ -989,7 +1050,7 @@ const bibliotecaExemplos = JacarBibliotecaExemplos.criar({
 // =====================================================================
 const Playback = (() => {
   const COR_LED = { VERDE: '#2ecc40', VERMELHO: '#ff4136', AMBAR: '#ff9f1a', DESLIGADO: '#555' };
-  let sim = null, tocando = false, t = 0, ultimoRaf = 0, logIdx = 0, evIdx = 0, ultimoT = 0, audio = null;
+  let sim = null, tocando = false, quadroPlayback = null, t = 0, ultimoRaf = 0, logIdx = 0, evIdx = 0, ultimoT = 0, audio = null;
   let mensagensTerminal = [], idxTerminal = 0, ultimoTerminalT = -1, sincronizarPrints = false;
   let eventosDicasCidade = [];
   let modo = '2d', vista = null, tipoRobo = 'ev3', modoCam = 'livre', sonda = null, sondaChave = '';
@@ -1038,7 +1099,9 @@ const Playback = (() => {
   }
 
   function descartarSimulacao() {
+    ultimoTeleop = null;
     tocar(false); sim = null; t = 0; $('slider').disabled = $('btnPlay').disabled = true; $('slider').value = 0;
+    $('vel').disabled = false;
     // Descarta também a simulação que o Python/teleop deixou em App.
     // Sem isso, o semáforo parava de animar depois da primeira execução.
     if (typeof App !== 'undefined' && !App.executando) App.sim = null;
@@ -1083,6 +1146,17 @@ const Playback = (() => {
       refletida: simSensor().refletidaEm(s.x, s.y, s.th, tempoS), ...Cenarios.terreno(cen, s.x, s.y, s.th), i: 0 };
   }
 
+  let raioX = false, ultimoTeleop = null;
+  function aplicarRaioX(est, fonte, tempo) {
+    est.sensores = null;
+    if (!raioX) return;
+    const { x, y, th } = est;
+    const alcance = cenId === 'pantanalEcologico' ? fonte.alcanceAlerta : undefined;
+    // O feixe visual também reage aos objetos sólidos da ambientação.
+    const distancia = fonte.ultrassonico(x, y, th, { incluirAmbientacao: true });
+    est.sensores = RaioXSensores.medir(est, fonte.corEm(x, y, th, tempo), distancia, alcance);
+  }
+
   function desenhar2D(est) {
     const g = $('cv').getContext('2d');
     g.setTransform(ESC, 0, 0, ESC, 0, 0); g.clearRect(0, 0, cen.w, cen.h);
@@ -1098,6 +1172,13 @@ const Playback = (() => {
       g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 0.35; g.strokeRect(r.x, r.y, r.w, r.h);
       g.fillStyle = '#fff'; g.font = 'bold 3px sans-serif'; g.textAlign = 'left'; g.fillText('RAMPA +' + r.altura + ' cm', r.x + 1.5, r.y + 3.6);
     }
+    // Pedras e tocos aparecem sobre o tapete sem alterar a leitura de cor do piso.
+    for (const { tipo, x, y, raio } of cen.colisoresAmbientacao || []) {
+      if (tipo !== 'rochas' && tipo !== 'tocoQueimado') continue;
+      g.fillStyle = tipo === 'rochas' ? '#81786c' : '#584238';
+      g.strokeStyle = '#433b34'; g.lineWidth = 0.4;
+      g.beginPath(); g.arc(x, y, raio, 0, 2 * Math.PI); g.fill(); g.stroke();
+    }
     for (const b of cen.caixas) {
       // Prédios da Cidade Educativa já foram pintados, com detalhes e nomes,
       // na textura do próprio cenário. Não cobrir a arte por um bloco opaco.
@@ -1112,11 +1193,16 @@ const Playback = (() => {
     }
     const base = est.led.split('_')[0];
     g.save(); g.translate(est.x, est.y); g.rotate(est.th);
-    g.fillStyle = '#222'; g.fillRect(-3, -7, 6, 2); g.fillRect(-3, 5, 6, 2);
+    const larguraRodas = cen.colisoresAmbientacao ? SEMILARGURA_EV3 : 7;
+    g.fillStyle = '#222';
+    g.fillRect(-3, -larguraRodas, 6, larguraRodas - 5);
+    g.fillRect(-3, 5, 6, larguraRodas - 5);
     g.fillStyle = '#e8b800'; g.fillRect(-7, -5, 14, 10); g.fillStyle = '#c99a00'; g.fillRect(4, -5, 3, 10);
     g.globalAlpha = est.ledAlpha; g.fillStyle = COR_LED[base] || '#555'; g.beginPath(); g.arc(-2, 0, 1.6, 0, 7); g.fill(); g.globalAlpha = 1;
-    g.fillStyle = '#0b84ff'; g.beginPath(); g.arc(5.5, 0, 0.9, 0, 7); g.fill();
+    if (!raioX) { g.fillStyle = '#0b84ff'; g.beginPath(); g.arc(5.5, 0, 0.9, 0, 7); g.fill(); }
     g.fillStyle = '#444'; g.fillRect(6.5, -3, 1, 6); g.restore();
+
+    RaioXSensores.desenhar2D(g, est.sensores);
 
     if (sim) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(16, 14, 112, 22);
       g.fillStyle = '#111'; g.font = '14px ui-monospace, monospace'; g.fillText(`t = ${est.t.toFixed(2)} s`, 22, 30); }
@@ -1215,9 +1301,11 @@ const Playback = (() => {
   }
 
   function desenhar(tt) {
+    if (ultimoTeleop) { desenharEstado(ultimoTeleop); return; }
     const tempoS = sim ? tt : (performance.now() - inicioRelogioUrbano) / 1000;
     atualizarSemaforoVisual(tempoS);
     const est = estadoEm(tt, tempoS);
+    aplicarRaioX(est, raioX ? simSensor() : null, tempoS);
     atualizarDicaCidade(est);
     if (modo === '3d' && vista) {
       vista.aplicar(est);
@@ -1226,7 +1314,11 @@ const Playback = (() => {
 
   function desenharEstado(est) {
     if (!est) return;
+    ultimoTeleop = est;
+    atualizarRelogio(est.t, est.t);
+    $('slider').value = 1000;
     atualizarSemaforoVisual(est.t || 0);
+    aplicarRaioX(est, App.sim, est.t);
     MonitorRobo.atualizar(JacarMonitorRobo.estadoAoVivo(App.sim));
     atualizarDicaCidade(est, true);
     if (modo === '3d' && vista) {
@@ -1235,12 +1327,25 @@ const Playback = (() => {
   }
 
   function sincronizarLog(tt) {
-    const corpo = $('corpo'); if (tt < ultimoT) { corpo.innerHTML = ''; logIdx = 0; } ultimoT = tt;
-    const P = sim.pacotes;
-    while (logIdx < P.length && P[logIdx].t <= tt) { const q = P[logIdx++];
+    const corpo = $('corpo');
+    const pacotes = sim.pacotes;
+    const voltar = tt < ultimoT;
+    const inicio = voltar ? 0 : logIdx;
+    ultimoT = tt;
+    logIdx = inicio;
+    while (logIdx < pacotes.length && pacotes[logIdx].t <= tt) logIdx++;
+    if (!voltar && logIdx === inicio && $('contaPacotes').textContent) return;
+
+    const limite = 150;
+    const primeiraLinha = Math.max(inicio, logIdx - limite);
+    if (voltar || primeiraLinha > inicio) corpo.innerHTML = '';
+    for (let i = primeiraLinha; i < logIdx; i++) {
+      const q = pacotes[i];
       corpo.insertRow().innerHTML = `<td class="t">${q.t.toFixed(3)}s</td><td class="hex">${q.hex}</td><td class="d">${q.desc}${q.resposta ? ' ↩' : ''}</td>`;
-      if (corpo.rows.length > 150) corpo.deleteRow(0); }
-    $('tabela').scrollTop = 1e9; $('contaPacotes').textContent = `${logIdx} de ${P.length} pacotes (↩ = EV3 devolve resposta)`;
+      if (corpo.rows.length > limite) corpo.deleteRow(0);
+    }
+    $('tabela').scrollTop = $('tabela').scrollHeight;
+    $('contaPacotes').textContent = `${logIdx} de ${pacotes.length} pacotes (↩ = EV3 devolve resposta)`;
   }
 
   function sincronizarTerminal(tt) {
@@ -1265,11 +1370,11 @@ const Playback = (() => {
         o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + e.ms / 1000); } }
   }
 
-  function atualizarRelogio() {
+  function atualizarRelogio(atual = t, total = sim?.t) {
     const relogio = $('tempoPlayback');
     if (!relogio) return;
     const formato = (valor) => Math.max(0, Number(valor) || 0).toFixed(1).replace('.', ',');
-    relogio.textContent = `${formato(t)} / ${formato(sim?.t)} s simulados`;
+    relogio.textContent = `${formato(atual)} / ${formato(total)} s simulados`;
   }
   function atualizar() {
     $('slider').value = sim.t ? Math.round(t / sim.t * 1000) : 0;
@@ -1279,15 +1384,28 @@ const Playback = (() => {
   }
 
   function loop(agora) {
+    quadroPlayback = null;
     if (!tocando || !sim) return;
-    t += (agora - ultimoRaf) / 1000 * (+$('vel').value); ultimoRaf = agora;
-    if (t >= sim.t) { t = sim.t; tocar(false); }
-    atualizar(); if (tocando) requestAnimationFrame(loop);
+    const dt = Math.max(0, agora - ultimoRaf) / 1000;
+    ultimoRaf = agora;
+    t = Math.min(sim.t, t + dt * Number($('vel').value));
+    atualizar();
+    if (t >= sim.t) tocar(false);
+    else quadroPlayback = requestAnimationFrame(loop);
   }
 
   function tocar(v) {
-    tocando = v; $('btnPlay').textContent = v ? '⏸ Pausar' : '▶ Reproduzir';
-    if (v) { ultimoRaf = performance.now(); if (!audio && $('som').checked && (window.AudioContext || window.webkitAudioContext)) audio = new (window.AudioContext || window.webkitAudioContext)(); requestAnimationFrame(loop); }
+    if (tocando === v) return;
+    tocando = v;
+    $('btnPlay').textContent = v ? '⏸ Pausar' : '▶ Reproduzir';
+    if (!v) {
+      if (quadroPlayback !== null) cancelAnimationFrame(quadroPlayback);
+      quadroPlayback = null;
+      return;
+    }
+    ultimoRaf = performance.now();
+    if (!audio && $('som').checked && (window.AudioContext || window.webkitAudioContext)) audio = new (window.AudioContext || window.webkitAudioContext)();
+    quadroPlayback = requestAnimationFrame(loop);
   }
 
   function irPara(tt) { t = Math.max(0, Math.min(tt, sim.t)); evIdx = sim.eventos.findIndex((e) => e.t >= t); if (evIdx < 0) evIdx = sim.eventos.length; atualizar(); }
@@ -1312,8 +1430,13 @@ const Playback = (() => {
     desenhar(0);
   };
 
-  $('btnPlay').onclick = () => { if (!sim) return; if (t >= sim.t - 1e-6) irPara(0); tocar(!tocando); };
-  $('slider').oninput = () => { if (!sim) return; tocar(false); irPara($('slider').value / 1000 * sim.t); };
+  $('btnPlay').onclick = () => { if (!sim || $('btnPlay').disabled) return; if (t >= sim.t - 1e-6) irPara(0); tocar(!tocando); };
+  $('slider').oninput = () => { if (!sim || $('slider').disabled) return; tocar(false); irPara($('slider').value / 1000 * sim.t); };
+  $('btnSensores').onclick = () => {
+    raioX = !raioX;
+    $('btnSensores').setAttribute('aria-pressed', String(raioX));
+    desenhar(t);
+  };
   $('btn2d').onclick = () => setModo('2d');
   $('btn3d').onclick = () => setModo('3d');
   $('robo3d').onchange = () => { tipoRobo = $('robo3d').value; if (vista) vista.setRobo(tipoRobo); };
@@ -1377,7 +1500,13 @@ const Playback = (() => {
 
   return {
     desenhar, desenharEstado, setModo, estadoEm,
+    iniciarAoVivo() {
+      tocar(false);
+      $('slider').disabled = $('btnPlay').disabled = $('vel').disabled = true;
+    },
     reiniciarRelogioSemaforo() {
+      tocar(false);
+      ultimoTeleop = null;
       inicioRelogioUrbano = performance.now();
       atualizarSemaforoVisual(0);
     },
@@ -1392,16 +1521,20 @@ const Playback = (() => {
     },
     habilitar3D() { const b = $('btn3d'); b.disabled = false; b.title = 'Vista 3D (Three.js)'; },
     carregar(s, mensagens = null) {
-      sim = s; t = 0; logIdx = 0; evIdx = 0; ultimoT = 0;
+      const veioDoTeleop = ultimoTeleop !== null;
+      tocar(false);
+      ultimoTeleop = null;
+      sim = s; t = veioDoTeleop ? s.t : 0; logIdx = 0; evIdx = 0; ultimoT = 0;
       prepararDicasCidade(s);
       sincronizarPrints = Array.isArray(mensagens);
       mensagensTerminal = sincronizarPrints ? mensagens.slice().sort((a, b) => a.t - b.t) : [];
       idxTerminal = 0; ultimoTerminalT = -1;
       $('corpo').innerHTML = '';
+      $('contaPacotes').textContent = '';
       if (sincronizarPrints) Terminal.reiniciarVisor();
-      $('slider').disabled = $('btnPlay').disabled = false;
-      atualizar(); // Exibe imediatamente apenas mensagens no t=0.
-      tocar(true);
+      $('slider').disabled = $('btnPlay').disabled = $('vel').disabled = false;
+      atualizar();
+      if (!veioDoTeleop) tocar(true);
     },
   };
 })();
@@ -1605,12 +1738,7 @@ const GamepadPonte = (() => {
     ativo = true;
     setBotaoTeleop(true);
 
-    try {
-      if (typeof Playback !== 'undefined') {
-        const playBtn = document.getElementById('btnPlay');
-        if (playBtn && playBtn.textContent.indexOf('Pausar') >= 0) playBtn.click();
-      }
-    } catch (_) {}
+    Playback.iniciarAoVivo();
 
     if (!App.sim) {
       App.sim = new SimEV3($('cenario').value, { inicio: $('inicio').value });
@@ -1634,9 +1762,7 @@ const GamepadPonte = (() => {
           mostrarAoVivo();
           atualizarUi(lerPad() ? ('controle: ' + ultimoId) : 'controle: —');
           if (typeof Terminal !== 'undefined' && Terminal.sys) Terminal.sys('🎮 teleop parado');
-          if (App.sim && (App.sim.frames || []).length > 1 && typeof Playback !== 'undefined') {
-            Playback.carregar(App.sim);
-          }
+          if (App.sim && !App.executando) Playback.carregar(App.sim);
           resolve('parado');
           return;
         }
@@ -1684,6 +1810,7 @@ const GamepadPonte = (() => {
     if (!App.sim) {
       App.sim = new SimEV3($('cenario').value, { inicio: $('inicio').value });
     }
+    if (!_passoLast) Playback.iniciarAoVivo();
     const now = performance.now();
     let dt = _passoLast ? (now - _passoLast) / 1000 : 0.05;
     _passoLast = now;
@@ -1712,6 +1839,7 @@ globalThis.ev3Ponte = {
   enviar: (b) => App.sim.processar(b),
   avancar: (dt) => App.sim.avancar(dt),
   agora: () => App.sim.agora(),
+  definirAlcanceAlerta: (cm) => { App.sim.alcanceAlerta = cm; },
 };
 const status = (s, cls = '') => { const e = $('status'); e.textContent = s; e.className = cls; };
 

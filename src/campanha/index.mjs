@@ -12,6 +12,7 @@ export {
   custoDica,
 } from './save.mjs';
 export {
+  CRITERIOS_ESTRELAS,
   avaliar,
   aplicarResultado,
   detectarApis,
