@@ -1,308 +1,143 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0d0c" />
-    <meta name="description" content="jacarEV3 IDE — laboratório de robótica para aprender fazendo." />
+    <meta name="description" content="Programe um robô EV3 em Python, explore missões e construa pistas no laboratório de robótica jacarEV3." />
     <link rel="icon" type="image/png" href="public/logo.png" />
-    <script type="importmap">
-      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" } }
-    </script>
+    <link rel="preload" href="src/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="src/css/tokens.css" />
     <link rel="stylesheet" href="src/css/base.css" />
     <link rel="stylesheet" href="src/css/home.css" />
-    <title>jacarEV3 IDE · laboratório de robótica</title>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" } }
+    </script>
+    <script type="module" src="src/js/home.mjs"></script>
+    <title>jacarEV3 IDE · Laboratório de robótica</title>
   </head>
-  <body>
-    <main class="home-shell">
-      <div class="home-noise" aria-hidden="true"></div>
+  <body id="top">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-      <header class="site-header">
-        <div class="site-header__identity">
-          <a class="brand-lockup" href="#top" aria-label="jacarEV3 início">
-            <img class="brand-lockup__logo" src="public/logo.png" alt="jacarEV3" />
-          </a>
-          <div class="header-status">
-            <span class="status-pulse" aria-hidden="true"></span>
-            <span>laboratório aberto</span>
-            <span class="header-status__slash">/</span>
-            <span>v.03</span>
-          </div>
-        </div>
-
-        <nav class="site-nav" aria-label="Navegação principal">
-          <a href="#routes">modos</a>
-          <div class="user-score" aria-label="Pontuação do usuário">
-            <span class="user-score__label">pontuação</span>
-            <strong id="user-xp">0 XP</strong>
-          </div>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="brand" href="#top" aria-label="jacarEV3 IDE, início">
+          <img src="public/logo.png" alt="" width="124" height="124" />
+        </a>
+        <span class="brand-caption">Laboratório de robótica<br /><strong>Escama Code</strong></span>
+        <nav aria-label="Navegação principal">
+          <a href="#routes">Modos</a>
+          <a href="#method">Exemplos</a>
         </nav>
-      </header>
-
-      <div class="header-rule" aria-hidden="true"></div>
-
-      <section class="hero" id="top">
-        <div class="hero-copy">
-          <div class="eyebrow reveal-in">
-            <span>laboratório de robótica</span>
-            <span class="eyebrow__rule" aria-hidden="true"></span>
-            <span>feito para experimentar</span>
+        <span class="score"><span class="sr-only">Pontuação da campanha</span><strong id="user-xp">0 XP</strong></span>
+      </div>
+    </header>
+    <main id="conteudo">
+      <section class="cover" aria-labelledby="hero-title">
+        <div class="wrap hero">
+          <div class="cover-copy">
+            <h1 id="hero-title"><span>Código</span> <em>que ganha</em> <span>rodas<span class="period">.</span></span></h1>
+            <p>Controle um EV3 com comandos de Python em português. Escreva seu programa e teste na pista, direto no navegador.</p>
+            <a class="ink-link" href="#routes">Escolher um modo <svg class="arrow-icon down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
           </div>
-
-          <h1 class="hero-title reveal-in reveal-in--delay-1">
-            <span>código</span>
-            <span class="hero-title__lime">que ganha</span>
-            <span>rodas<span class="hero-title__period">.</span></span>
-          </h1>
-
-          <p class="hero-intro reveal-in reveal-in--delay-2">
-            Um laboratório de robótica para escrever em Python, simular no navegador e descobrir como um robô pensa — com as mãos na massa, mesmo quando a bancada é digital.
-          </p>
-
-          <div class="hero-footnote reveal-in reveal-in--delay-4">
-            <span class="footnote-mark" aria-hidden="true">↳</span>
-            <span>para quem aprende fazendo<br />e não apenas assistindo</span>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal-in reveal-in--delay-2" role="img" aria-label="Ilustração de um robô jacarEV3 em uma bancada digital">
-          <div class="visual-orbit visual-orbit--one" aria-hidden="true"></div>
-          <div class="visual-orbit visual-orbit--two" aria-hidden="true"></div>
-          <div class="visual-cross visual-cross--top" aria-hidden="true"></div>
-          <div class="visual-cross visual-cross--bottom" aria-hidden="true"></div>
-
-          <div class="visual-caption visual-caption--top">
-            <span>objeto 03</span><span class="caption-line" aria-hidden="true"></span><span>em movimento</span>
-          </div>
-
-          <div class="robot-stage" aria-hidden="true">
-            <div class="robot-stage__halo"></div>
-            <canvas class="jacare-model" id="jacare-model" aria-label="Modelo 3D do robô jacaré"></canvas>
-            <div class="robot-stage__shadow"></div>
-          </div>
-
-          <div class="telemetry-card">
-            <div class="telemetry-card__topline">
-              <span>telemetria</span>
-              <span class="telemetry-live"><span class="status-pulse" aria-hidden="true"></span>live</span>
+          <figure class="viewer robot-exhibit" data-frames="public/jacare-volta.webp" aria-labelledby="robot-name">
+            <div class="viewer-label"><span class="crosshair" aria-hidden="true"></span> Visor do robô</div>
+            <div class="stage" role="img" aria-label="Robô jacaré verde, com rodas laterais, sensores e cauda articulada.">
+              <div class="ground" aria-hidden="true"></div>
+              <span class="axis" aria-hidden="true"></span>
+              <div class="robot-pose">
+                <canvas class="jacare-model" id="jacare-model" aria-hidden="true"></canvas>
+                <span class="robot-frames" hidden></span>
+              </div>
             </div>
-            <div class="telemetry-card__main"><span>EV3</span><strong>00<span>.42</span></strong></div>
-            <div class="telemetry-bars" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <div class="telemetry-card__footer"><span>motor A+B</span><span>simulação 2D</span></div>
-          </div>
+            <figcaption class="viewer-footer">
+              <span class="model-name" id="robot-name"><span class="led" aria-hidden="true"></span>Modelo Jacaré</span>
+              <div class="robot-controls" role="group" aria-label="Controles do jacaré" hidden>
+                <button type="button" data-robot="left" aria-label="Girar para a esquerda" title="Girar para a esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+                <button type="button" data-robot="playback" aria-label="Pausar rotação automática" title="Pausar rotação automática"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M8 5v14m8-14v14"/><path class="play-icon" d="m8 5 10 7-10 7Z"/></svg></button>
+                <button type="button" data-robot="right" aria-label="Girar para a direita" title="Girar para a direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+              </div>
+              <span class="touch-hint" aria-hidden="true" hidden>Toque para controlar</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-          <div class="hand-note">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm6 11 .9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14Z" /></svg>
-            <span>feito para testar,<br />errar e tentar melhor</span>
+      <section class="directory" id="routes" aria-labelledby="modes-title">
+        <div class="wrap directory-inner">
+          <div class="map-column">
+            <h2 data-entrada="titulo" id="modes-title">Modos de uso</h2>
+            <figure data-entrada="mapa" class="track-print">
+              <img src="public/circuito-aurora.webp" alt="Traçado do Circuito Aurora, da largada até a estação após o zigue-zague." width="650" height="450" loading="lazy" />
+              <figcaption><em>Circuito Aurora</em><span>Pista do Sandbox</span></figcaption>
+            </figure>
+          </div>
+          <div class="routes">
+            <a data-entrada="modo" class="route" id="campaign" href="campanha/">
+              <h3>Campanha</h3><svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              <p>Siga as missões, aprenda a ler os sensores e ganhe XP a cada desafio.</p>
+            </a>
+            <a data-entrada="modo" class="route" id="sandbox" href="sandbox/">
+              <h3>Sandbox</h3><svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              <p>Escolha uma arena, escreva seu programa e teste o robô em 2D ou 3D.</p>
+            </a>
+            <a data-entrada="modo" class="route" id="obr" href="obr/">
+              <h3>Editor OBR</h3><svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              <p>Monte uma pista por blocos, com retas, curvas e cruzamentos.</p>
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="routes-section" id="routes">
-        <div class="section-heading">
-          <div>
-            <span class="section-kicker">01 / escolha seu primeiro gesto</span>
-            <h2 class="routes-heading">comece por aqui</h2>
+      <section id="method" class="workbench" aria-labelledby="method-title">
+        <div class="wrap bench-inner">
+          <div data-entrada="titulo" class="bench-copy">
+            <h2 id="method-title">Exemplos<br /><em>em Python.</em></h2>
+            <p>Escolha um comando da biblioteca jacarev3 para ver como usá-lo no Sandbox.</p>
+            <a class="ink-link" href="sandbox/">Abrir o Sandbox <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
           </div>
-        </div>
+          <div class="examples">
+          <details data-entrada="exemplo" name="example" open>
+            <summary>Mover o robô</summary>
+            <pre><code><b>from</b> jacarev3 <b>import</b> RoboEV3
 
-        <div class="route-stack">
-          <a class="route-panel route-panel--campaign" href="campanha/">
-            <span class="route-panel__number">01</span>
-            <span class="route-panel__copy"><strong>Campanha</strong><span>Missões guiadas, sensores e desafios de trânsito.</span></span>
-            <svg class="route-panel__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-          </a>
+mac = <em>'00:16:53:64:F8:B8'</em>
+<b>with</b> RoboEV3(mac) <b>as</b> robo:
+    robo.mover_base(
+        velocidade=<i>30</i>, direcao=<i>0</i>,
+        duracao_ms=<i>800</i>
+    )</code></pre>
+          </details>
+          <details data-entrada="exemplo" name="example">
+            <summary>Medir a distância</summary>
+            <pre><code><b>from</b> jacarev3 <b>import</b> RoboEV3
+<b>from</b> jacarev3 <b>import</b> protocolo <b>as</b> p
 
-          <a class="route-panel route-panel--sandbox" href="sandbox/">
-            <span class="route-panel__number">02</span>
-            <span class="route-panel__copy"><strong>Sandbox</strong><span>Editor livre, simulador 2D/3D e teleoperação.</span></span>
-            <svg class="route-panel__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-          </a>
+mac = <em>'00:16:53:64:F8:B8'</em>
+<b>with</b> RoboEV3(mac) <b>as</b> robo:
+    cm = robo.ler_sensor(
+        <i>4</i>, p.MODO_ULTRASSONICO_CM
+    )
+    print(cm)</code></pre>
+          </details>
+          <details data-entrada="exemplo" name="example">
+            <summary>Acender o LED</summary>
+            <pre><code><b>from</b> jacarev3 <b>import</b> RoboEV3
 
-          <a class="route-inline" href="obr/">
-            <span>Editor por blocos OBR</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
-          </a>
+mac = <em>'00:16:53:64:F8:B8'</em>
+<b>with</b> RoboEV3(mac) <b>as</b> robo:
+    robo.led(<em>'VERDE'</em>)</code></pre>
+          </details>
+          </div>
         </div>
       </section>
-
-      <section class="method-section" id="method">
-        <div class="method-intro">
-          <span class="section-kicker">02 / o jeito de fazer</span>
-          <h2>menos tutorial.<br /><span>mais descoberta.</span></h2>
-          <p>O jacarEV3 transforma conceitos abstratos em sinais que você pode ver, ajustar e colocar para rodar.</p>
-          <div class="method-signature"><span>jacarEV3</span><span class="signature-line"></span><span>ide 2026</span></div>
-        </div>
-
-        <div class="capabilities-list">
-          <div class="capability is-selected" role="button" tabindex="0" aria-pressed="true">
-            <span class="capability__id">01</span>
-            <div class="capability__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14" /></svg></div>
-            <div class="capability__copy"><h3>Python no centro</h3><p>Aprenda a pensar como quem constrói: escreva, rode, observe e refaça.</p></div>
-            <svg class="capability__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-          </div>
-          <div class="capability" role="button" tabindex="0" aria-pressed="false">
-            <span class="capability__id">02</span>
-            <div class="capability__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v3m11-3h3v3M19 16v3h-3m-8 0H5v-3" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /></svg></div>
-            <div class="capability__copy"><h3>Simulação sem atrito</h3><p>Teste o comportamento no navegador antes de encostar no robô físico.</p></div>
-            <svg class="capability__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-          </div>
-          <div class="capability" role="button" tabindex="0" aria-pressed="false">
-            <span class="capability__id">03</span>
-            <div class="capability__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5V3m6 2V3M8 7h8l2 3v9H6v-9l2-3ZM9 19v2m6-2v2" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /></svg></div>
-            <div class="capability__copy"><h3>Robôs para explorar</h3><p>Sensores, rodas e decisões conectados em uma bancada digital viva.</p></div>
-            <svg class="capability__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-          </div>
-        </div>
-
-        <div class="code-note" id="sandbox">
-          <div class="code-note__top"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7M14 17h5" /></svg>sandbox / tentativa-01.py</span><span>● salvo agora</span></div>
-          <pre><code><span class="code-muted"># um robô também aprende por etapas</span>
-<span class="code-keyword">while</span> <span class="code-var">robo</span>.<span class="code-fn">detectou</span>():
-  <span class="code-var">robo</span>.<span class="code-fn">avançar</span>(<span class="code-number">20</span>)
-  <span class="code-keyword">if</span> <span class="code-var">robo</span>.<span class="code-fn">viu</span>(<span class="code-string">"parede"</span>):
-    <span class="code-var">robo</span>.<span class="code-fn">girar</span>(<span class="code-number">90</span>)</code></pre>
-          <div class="code-note__cursor" aria-hidden="true">▮</div>
-        </div>
-      </section>
-
-      <section class="closing-section" id="campaign">
-        <div class="closing-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#ccff3d" d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z" /></svg></div>
-        <div class="closing-copy">
-          <span class="section-kicker">03 / bancada liberada</span>
-          <h2>agora é<br /><em>sua vez.</em></h2>
-        </div>
-      </section>
-
-      <footer class="site-footer" id="obr">
-        <div class="footer-brand"><span class="footer-brand__name">jacar<span>EV3</span></span><span>laboratório de robótica</span></div>
-        <div class="footer-links"><a href="#top">voltar ao topo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a><span>feito com curiosidade · 2026</span></div>
-        <div class="footer-code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /><rect x="9" y="9" width="6" height="6" rx="1" /><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4" /></svg> OBR / OPEN LAB / 03</div>
-      </footer>
     </main>
-    <script>
-      (() => {
-        const items = Array.from(document.querySelectorAll(".capability[role='button']"));
-        if (!items.length) return;
-
-        const selectItem = (selectedItem) => {
-          items.forEach((item) => {
-            const selected = item === selectedItem;
-            item.classList.toggle("is-selected", selected);
-            item.setAttribute("aria-pressed", String(selected));
-          });
-        };
-
-        items.forEach((item) => {
-          item.addEventListener("click", () => selectItem(item));
-          item.addEventListener("keydown", (event) => {
-            if (event.key !== "Enter" && event.key !== " ") return;
-            event.preventDefault();
-            selectItem(item);
-          });
-        });
-      })();
-    </script>
-    <script type="module">
-      // XP no header (não bloqueia o 3D se falhar)
-      try {
-        const { carregarXpTotal } = await import("./src/campanha/save.mjs");
-        const score = document.querySelector("#user-xp");
-        const updateScore = () => {
-          if (!score) return;
-          const xp = carregarXpTotal();
-          score.textContent = `${xp} XP`;
-          score.setAttribute("aria-label", `Pontuação do usuário: ${xp} XP`);
-        };
-        updateScore();
-        window.addEventListener("storage", (event) => {
-          if (event.key === "jacar-campanha-save-v2") updateScore();
-        });
-      } catch (e) {
-        console.warn("XP header:", e);
-      }
-
-      // Preview 3D do jacaré (padrão da home)
-      const canvas = document.querySelector("#jacare-model");
-      if (!canvas) {
-        console.warn("canvas #jacare-model ausente");
-      } else try {
-        const THREE = await import("three");
-        const { construirRoboJacare } = await import("./src/js/3d/modelos/jacare.mjs");
-
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setClearColor(0x000000, 0);
-        if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
-        if (THREE.ACESFilmicToneMapping != null) {
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.18;
-        }
-
-        const scene = new THREE.Scene();
-        scene.add(new THREE.HemisphereLight(0xe8ffdc, 0x243021, 2.1));
-        const keyLight = new THREE.DirectionalLight(0xf0ffd9, 3.2);
-        keyLight.position.set(-12, 20, 24);
-        scene.add(keyLight);
-        const fillLight = new THREE.DirectionalLight(0xb9d5ff, 1.3);
-        fillLight.position.set(14, 9, -12);
-        scene.add(fillLight);
-
-        const jacare = construirRoboJacare();
-        jacare.animar?.({ t: 0, encB: 0, encC: 0, refletida: 0, bip: false });
-        jacare.grupo.scale.setScalar(1.35);
-        jacare.grupo.position.set(0, -1.2, 0);
-        jacare.grupo.rotation.y = -0.35;
-        jacare.grupo.traverse((part) => {
-          if (part.name === "olho_ultrassonico" && part.children[1]?.material) {
-            const lens = part.children[1].material;
-            lens.color.set(0xb9ef41);
-            lens.emissive.set(0x80d820);
-            lens.emissiveIntensity = 1.5;
-          }
-        });
-        scene.add(jacare.grupo);
-
-        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
-        camera.position.set(18, 14, 32);
-        camera.lookAt(0, 4.5, 0);
-
-        let t0 = performance.now();
-        const tick = (now) => {
-          const t = (now - t0) / 1000;
-          // rotação lenta + leve animação de "vivo"
-          jacare.grupo.rotation.y = -0.35 + t * 0.25;
-          jacare.animar?.({
-            t,
-            encB: t * 120,
-            encC: t * 120,
-            refletida: 20 + 10 * Math.sin(t * 2),
-            bip: false,
-            led: "VERDE",
-          });
-          const { width, height } = canvas.getBoundingClientRect();
-          if (width > 2 && height > 2) {
-            renderer.setSize(width, height, false);
-            camera.aspect = width / height;
-            camera.updateProjectionMatrix();
-            renderer.render(scene, camera);
-          }
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-
-        canvas.addEventListener("wheel", (event) => {
-          event.preventDefault();
-          const deltaScale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
-          jacare.grupo.rotation.y += event.deltaY * deltaScale * 0.004;
-        }, { passive: false });
-      } catch (error) {
-        console.warn("Não foi possível renderizar o modelo 3D do jacaré.", error);
-      }
-    </script>
+    <footer class="site-footer">
+      <div data-entrada="rodape" class="wrap footer-inner">
+        <span>jacar<strong>EV3</strong> IDE</span>
+        <a href="https://github.com/Escama-Code/jacarEV3-IDE">Código no GitHub <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+        <a href="#top">Voltar ao topo <svg class="arrow-icon up" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+      </div>
+    </footer>
   </body>
 </html>
