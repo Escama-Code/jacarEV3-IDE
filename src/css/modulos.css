@@ -40,15 +40,14 @@
   background: var(--header);
 }
 .ide-brand img { display: block; width: 7rem; height: 3.4rem; object-fit: cover; }
-.ide-nav, .ide-tools, .ide-atalhos { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
-.ide-nav a, .ide-atalhos a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.ide-nav, .ide-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.ide-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .ide-nav a { color: var(--txt); }
 .ide-nav a:hover, .ide-nav a:focus-visible { color: var(--acc); }
 .ide-tools { margin-inline-start: auto; gap: .4rem .75rem; }
 .ide-tools :is(.badge-modo, .btn-menu-modos, #gpStatus) { margin: 0; font-size: .8125rem; }
 .ide-tools #status { font-size: .9rem; }
-.ide-atalhos { display: none; }
-.sandbox-refresh__intro, .ide-atalhos, .ide > main { width: var(--module-width); margin-inline: auto; }
+.sandbox-refresh__intro, .ide > main { width: var(--module-width); margin-inline: auto; }
 .sandbox-refresh__intro { padding-block: clamp(1rem, 2.6vh, 2rem); }
 .sandbox-refresh__intro h1 { font-size: clamp(2rem, 3.2vw, 3.7rem); line-height: 1.05; letter-spacing: -.055em; margin: 0; }
 .sandbox-refresh__intro em { font-style: normal; color: var(--acc); }
@@ -104,8 +103,6 @@
 
 @media (max-width: 62rem) {
   .ide > main { grid-template-columns: minmax(0, 1fr); }
-  .ide-atalhos { display: flex; gap: 1.5rem; margin-block-end: .75rem; border-block: 1px solid var(--borda); }
-  .ide-atalhos a { color: var(--acc); }
 }
 @media (max-width: 42rem) {
   .ide { --editor-h: clamp(16rem, 45vh, 28rem); }
@@ -116,4 +113,54 @@
   .ide :is(.linha, .termbar, .abas-inferiores-arena, .camp-actions) button, .ide .linha select { min-height: 2.75rem; }
   .ide .hud-campanha { padding: .6rem; }
   .ide .lobby-header, .ide .lobby-header-actions { flex-wrap: wrap; }
+}
+
+/* Durante a execução, o palco e os controles de reprodução ocupam a área central. */
+/* A barra permanece acessível quando a navegação recolhe ou a página rola. */
+.barra-paineis {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: .25rem;
+  padding: .25rem var(--module-gutter);
+  background: var(--header); border-bottom: 1px solid var(--borda);
+}
+body.ide .barra-paineis button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-width: 2.75rem; min-height: 2.5rem; padding: .3rem .7rem;
+  color: var(--txt-muted); background: transparent;
+  border: 1px solid transparent; border-radius: .35rem; font-size: .875rem;
+}
+body.ide .barra-paineis button[aria-pressed="true"] {
+  color: var(--txt); background: var(--painel-2); border-color: var(--borda);
+}
+body.ide .barra-paineis button:is(:hover, :focus-visible) { color: var(--acc); border-color: var(--acc); }
+.barra-paineis svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.barra-paineis .seta-editor,
+#alternar-editor[aria-pressed="false"] :is(.icone-editor, span) { display: none; }
+#alternar-editor[aria-pressed="false"] .seta-editor { display: block; color: var(--acc); }
+.ide :is(#painel-codigo, #painel-arena)[hidden] { display: none; }
+.ide > main:has(> .painel[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.ide .painel { scroll-margin-block-start: 3.5rem; }
+@media (pointer: coarse) {
+  body.ide .barra-paineis button { min-height: 2.75rem; }
+}
+.foco-simulacao > :is(.ide-header, .sandbox-refresh__intro, .hud-campanha) { display: none !important; }
+.ide.foco-simulacao > main {
+  width: min(var(--module-width), 96rem);
+  min-height: calc(100svh - 3.1rem);
+  padding-block: .75rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+}
+.foco-simulacao .painel-arena > :not(.controles-vista, #palco, .reproducao-sim, #resumo, #erro-execucao),
+.foco-simulacao .controles-vista > :not(.seg, #btnSensores) { display: none; }
+.foco-simulacao .controles-vista { align-items: center; }
+.ide.foco-simulacao #palco {
+  height: clamp(12rem, 71vh, 65rem);
+  height: clamp(12rem, 71svh, 65rem);
+  max-height: none;
+}
+#erro-execucao { color: var(--erro); }
+@media (max-width: 42rem) {
+  .ide.foco-simulacao > main { width: calc(100% - 1rem); align-content: start; }
+  .ide.foco-simulacao #palco { height: auto; aspect-ratio: 1.25; }
 }

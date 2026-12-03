@@ -80,7 +80,7 @@
   }
 </style>
 <link rel="stylesheet" href="../src/css/sandbox-refresh.css?v=eea683105f">
-<link rel="stylesheet" href="../src/css/modulos.css?v=53da258f3b">
+<link rel="stylesheet" href="../src/css/modulos.css?v=eb50e74fa7">
 </head>
 <body class="ide sandbox-refresh">
 
@@ -172,14 +172,21 @@
     <span id="gpStatus" class="info" title="Controle USB/Bluetooth">controle: —</span>
   </div>
 </header>
+<div class="barra-paineis" role="group" aria-label="Visibilidade dos painéis">
+  <button type="button" id="alternar-editor" aria-label="Editor" aria-controls="painel-codigo" aria-pressed="true" aria-keyshortcuts="Alt+Shift+E" title="Ocultar editor (Alt+Shift+E)">
+    <svg class="icone-editor" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+    <svg class="seta-editor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    <span>Editor</span>
+  </button>
+  <button type="button" id="alternar-arena" aria-label="Arena" aria-controls="painel-arena" aria-pressed="true" aria-keyshortcuts="Alt+Shift+A" title="Ocultar arena (Alt+Shift+A)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+    <span>Arena</span>
+  </button>
+</div>
 <section class="sandbox-refresh__intro" aria-labelledby="sandbox-heading">
   <div><h1 id="sandbox-heading">Sandbox <em>em movimento.</em></h1><p>Escreva Python, escolha um cenário e acompanhe o comportamento do robô na arena virtual.</p></div>
 </section>
 
-<nav class="ide-atalhos" aria-label="Painéis da IDE">
-  <a href="#painel-codigo">Editor Python</a>
-  <a href="#painel-arena">Arena virtual</a>
-</nav>
 <main>
 <section class="painel painel-codigo" id="painel-codigo" tabindex="-1">
     <h2>Editor Python</h2>
@@ -212,7 +219,7 @@
   </section>
 <section class="painel painel-arena" id="painel-arena" tabindex="-1">
     <h2>Arena virtual</h2>
-    <div class="linha" style="margin:0 0 8px">
+    <div class="linha controles-vista" style="margin:0 0 8px">
       <div class="seg"><button id="btn2d" class="ativo">2D</button><button id="btn3d" disabled title="carregando Three.js…">3D</button></div>
       <button type="button" id="btnSensores" title="Mostrar ou ocultar os sensores" aria-pressed="false">Raio-X</button>
       <select id="cenario" title="Cenário"></select>
@@ -288,12 +295,14 @@
       <output id="tempoPlayback" class="relogio-sim" aria-live="off" title="Relógio da reprodução em segundos simulados: tempo atual / duração real calculada pelo programa">0,0 / 0,0 s simulados</output>
       <label><input id="som" type="checkbox" checked> som</label>
     </div>
+    <p id="erro-execucao" role="status" hidden>Erro na execução. Volte ao editor para consultar o terminal.</p>
     <div class="info" id="resumo">Rode um script pra ver o robô.</div>
     <h2>Bytes que a jacarev3 gerou</h2>
     <div id="tabela"><table><tbody id="corpo"></tbody></table></div>
     <div class="info" id="contaPacotes"></div>
   </section>
 </main>
+<script src="../src/js/foco-simulacao.js?v=b368e60e19"></script>
 
 <script type="text/x-python" id="ponte-py">
 """
@@ -1883,6 +1892,8 @@ async function rodar() {
     Terminal.sys('⏱ Limite máximo de simulação: ' + teto + ' s');
   }
   $('limite').value = limite;
+  focoSimulacao.abrir();
+  await new Promise(resolve => setTimeout(resolve, 0));
   const t0 = performance.now();
   let res = 'erro';
   // Execução Python comum calcula os frames antes da reprodução visual.
@@ -1924,6 +1935,7 @@ async function rodar() {
     App.executando = false; btn.disabled = false; btn.textContent = '▶ Rodar script';
     if (btnResetSinal) btnResetSinal.disabled = false;
   }
+  if (res === 'erro') focoSimulacao.indicarErro();
   const s = App.sim;
   if (s && res !== 'erro') {
     try {
@@ -2154,6 +2166,7 @@ const CampanhaUI = {
 
   /** Sai do lobby e entra na IDE com a missão carregada */
   iniciarSelecionada() {
+    focoSimulacao.fechar();
     const m = this.missaoSelecionada;
     if (!m) return;
     this.missaoAtiva = m;
@@ -2190,6 +2203,7 @@ const CampanhaUI = {
   },
 
   reabrirLobby() {
+    focoSimulacao.fechar();
     this.missaoAtiva = null;
     const hud = $('hudCampanha'); if (hud) hud.hidden = true;
     const res = $('campResultado'); if (res) res.hidden = true;
