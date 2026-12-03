@@ -5,15 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jacarEV3 IDE — Missão</title>
 <link rel="stylesheet" href="../src/css/tokens.css">
-<link rel="stylesheet" href="../src/css/site-chrome.css">
 <link rel="stylesheet" href="../src/css/base.css">
 <link rel="stylesheet" href="../src/css/main.css">
 <link rel="stylesheet" href="../src/css/campanha.css">
 <link rel="stylesheet" href="../src/css/dialogo.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../src/css/mission-refresh.css">
+<link rel="stylesheet" href="../src/css/mission-refresh.css?v=232671f895">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
@@ -33,23 +29,10 @@
   #hudCampanha { display: flex; }
   #hudCampanha[hidden] { display: none !important; }
 </style>
+<link rel="stylesheet" href="../src/css/modulos.css?v=53da258f3b">
 </head>
-<body class="mission-refresh modo-missao modo-sandbox modo-campanha">
+<body class="ide mission-refresh modo-missao modo-sandbox modo-campanha">
 
-<div id="hudCampanha" class="hud-campanha">
-  <div class="hud-left">
-    <span class="hud-badge">Missão</span>
-    <span id="hudModulo" class="hud-meta"></span>
-    <strong id="hudMissaoTitulo">carregando…</strong>
-    <span id="hudEstrelas" class="camp-rank" title="Rank C &lt; B &lt; A &lt; S">0/3 ★ · Rank —</span>
-  </div>
-  <div class="hud-right">
-    <span id="hudXp" class="camp-xp">0 XP</span>
-    <span id="hudTentativas" class="hud-meta">tentativas: 0</span>
-    <button type="button" id="campDica" class="camp-btn-sec">Dica</button>
-    <button type="button" id="campReabrirLobby" class="camp-btn-sec">← Missões</button>
-  </div>
-</div>
 <div id="campResultado" class="camp-resultado-float" hidden></div>
 
 
@@ -116,11 +99,10 @@
 </div>
 
 
-<header class="mission-topbar">
-  <a class="mission-brand" href="../index.html" aria-label="jacarEV3 início"><img src="logo.png" alt="jacarEV3"></a>
-  <div class="mission-topbar__status"><span class="status-pulse" aria-hidden="true"></span><span>missão em andamento</span><span>/</span><span>laboratório aberto</span></div>
-  <nav class="mission-nav" aria-label="Navegação"><a href="campanha.html">campanha</a><a href="sandbox.html">sandbox</a><a href="editor-mapas-blocos.html">editor OBR</a></nav>
-  <div class="mission-topbar__tools">
+<header class="ide-header">
+  <a class="ide-brand" href="../index.html" aria-label="jacarEV3 início"><img src="logo.png" alt="jacarEV3"></a>
+  <nav class="ide-nav" aria-label="Navegação"><a href="campanha.html">campanha</a><a href="sandbox.html">sandbox</a><a href="editor-mapas-blocos.html">editor OBR</a></nav>
+  <div class="ide-tools">
     <button type="button" id="btnMenuModos" class="btn-menu-modos" title="Trocar modo">Modos</button>
     <span id="badgeModo" class="badge-modo">Sandbox</span>
     <span id="status">iniciando…</span>
@@ -128,9 +110,29 @@
   </div>
 </header>
 
+<div id="hudCampanha" class="hud-campanha">
+  <div class="hud-left">
+    <span class="hud-badge">Missão</span>
+    <span id="hudModulo" class="hud-meta"></span>
+    <strong id="hudMissaoTitulo">carregando…</strong>
+    <span id="hudEstrelas" class="camp-rank" title="Rank C &lt; B &lt; A &lt; S">0/3 ★ · Rank —</span>
+  </div>
+  <div class="hud-right">
+    <span id="hudXp" class="camp-xp">0 XP</span>
+    <span id="hudTentativas" class="hud-meta">tentativas: 0</span>
+    <button type="button" id="campDica" class="camp-btn-sec">Dica</button>
+    <button type="button" id="campReabrirLobby" class="camp-btn-sec">← Missões</button>
+  </div>
+</div>
+
+<nav class="ide-atalhos" aria-label="Painéis da IDE">
+  <a href="#painel-codigo">Editor Python</a>
+  <a href="#painel-arena">Arena virtual</a>
+</nav>
 <main>
-<section class="painel painel-codigo">
-    <h2>Editor — <span style="text-transform:none">digite <kbd>robo.</kbd> ou <kbd>p.</kbd> pro autocomplete</span></h2>
+<section class="painel painel-codigo" id="painel-codigo" tabindex="-1">
+    <h2>Editor Python</h2>
+    <p class="ide-dica">Digite <kbd>robo.</kbd> ou <kbd>p.</kbd> para ver os comandos disponíveis.</p>
     <div class="linha" style="margin-top:0">
       <select id="exemplo"></select>
       <label>limite <input id="limite" type="number" value="30" min="1" max="60" step="1" title="Máximo 60 s"> s simulados <span class="info" style="margin:0">(máx. 60s)</span></label>
@@ -148,7 +150,7 @@
     <code>time.sleep()</code> avança o relógio do simulador (não trava a aba).</div>
 <div id="campPainelMissao" hidden>
   <h3 id="campPainelTitulo">Missão</h3>
-  <p id="campPainelNarrativa" style="color:#8b949e;margin:0 0 8px;font-size:12px"></p>
+  <p id="campPainelNarrativa" class="missao-narrativa"></p>
   <strong>Objetivos</strong>
   <ul id="campPainelObjs" class="camp-obj-result"></ul>
   <div id="campCriterios"></div>
@@ -161,7 +163,7 @@
   <p class="camp-hint-mod">Uma dica a cada 3 tentativas sem sucesso. Referência liberada a partir do rank B.</p>
 </div>
   </section>
-<section class="painel painel-arena">
+<section class="painel painel-arena" id="painel-arena" tabindex="-1">
     <h2>Arena virtual</h2>
     <div class="linha" style="margin:0 0 8px">
       <div class="seg"><button id="btn2d" class="ativo">2D</button><button id="btn3d" disabled title="carregando Three.js…">3D</button></div>
@@ -531,7 +533,7 @@ const Ide = (() => {
   const BASE = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs';
 
   function fallback(el, aviso) {
-    el.innerHTML = '<textarea spellcheck="false"></textarea>';
+    el.innerHTML = '<textarea aria-label="Editor Python" spellcheck="false"></textarea>';
     const ta = el.firstChild;
     ta.addEventListener('keydown', (e) => {
       if (e.key === 'Tab') { e.preventDefault(); ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end'); }
@@ -580,7 +582,7 @@ const Ide = (() => {
         registrarProviders(monaco, () => Api.atual);
         const m = monaco.editor.create(el, {
           value: valorInicial, language: 'python', theme: 'vs-dark', automaticLayout: true,
-          fontSize: 13, minimap: { enabled: false }, scrollBeyondLastLine: false, tabSize: 4, insertSpaces: true,
+          fontSize: parseFloat(getComputedStyle(el).fontSize), minimap: { enabled: false }, scrollBeyondLastLine: false, tabSize: 4, insertSpaces: true,
           wordBasedSuggestions: 'off', quickSuggestions: { other: true, comments: false, strings: true },
           suggestOnTriggerCharacters: true, snippetSuggestions: 'top',
         });
@@ -759,7 +761,7 @@ const Playback = (() => {
     const sel = $('inicio'); sel.innerHTML = '';
     for (const [k, v] of Object.entries(cen.inicios)) sel.add(new Option('início: ' + v.rotulo, k));
     sel.value = cen.inicios[inicio] ? inicio : cen.inicioPadrao;
-    // tamanho do palco é fixo no CSS — não alterar aspectRatio ao trocar mapa
+    // A resolução do mapa é independente das dimensões do palco na tela.
     ESC = Math.min(10, 1000 / Math.max(cen.w, cen.h));
     const cv = $('cv'); cv.width = Math.round(cen.w * ESC); cv.height = Math.round(cen.h * ESC);
     if (vista) {
@@ -1608,7 +1610,7 @@ const MissaoPage = {
     if (ref) {
       ref.hidden = false;
       const code = (refs[0] || '—').replace(/</g, '&lt;');
-      ref.innerHTML = '<strong>Código de referência</strong><pre style="white-space:pre-wrap;font-size:11px;background:#0d1117;padding:8px;border-radius:8px;overflow:auto;max-height:220px">' + code + '</pre>';
+      ref.innerHTML = '<strong>Código de referência</strong><pre style="white-space:pre-wrap;font-size:.9rem;background:#0d1117;padding:8px;border-radius:8px;overflow:auto;max-height:220px">' + code + '</pre>';
     }
     if (window.Dialogo) Dialogo.referencia(m).catch(() => {});
   },

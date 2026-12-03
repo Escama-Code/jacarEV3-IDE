@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../assets/fonts/dm-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --module-gutter: clamp(.75rem, 2vw, 3rem);
+  --module-width: calc(100% - 2 * var(--module-gutter));
+}
+:is(.ide, .campaign-body) {
+  --fs: 1rem;
+  --fs-sm: .9375rem;
+  --fs-xs: .8125rem;
+}
+:is(.ide, .campaign-body) :is(button, a, select, input, textarea):focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.ide {
+  --editor-h: clamp(20rem, 51vh, 52rem);
+  --terminal-h: clamp(9rem, 19vh, 20rem);
+}
+.ide-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem clamp(.75rem, 2vw, 2rem);
+  padding: .45rem var(--module-gutter);
+  align-items: center;
+  border-bottom: 1px solid var(--borda);
+  background: var(--header);
+}
+.ide-brand img { display: block; width: 7rem; height: 3.4rem; object-fit: cover; }
+.ide-nav, .ide-tools, .ide-atalhos { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.ide-nav a, .ide-atalhos a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.ide-nav a { color: var(--txt); }
+.ide-nav a:hover, .ide-nav a:focus-visible { color: var(--acc); }
+.ide-tools { margin-inline-start: auto; gap: .4rem .75rem; }
+.ide-tools :is(.badge-modo, .btn-menu-modos, #gpStatus) { margin: 0; font-size: .8125rem; }
+.ide-tools #status { font-size: .9rem; }
+.ide-atalhos { display: none; }
+.sandbox-refresh__intro, .ide-atalhos, .ide > main { width: var(--module-width); margin-inline: auto; }
+.sandbox-refresh__intro { padding-block: clamp(1rem, 2.6vh, 2rem); }
+.sandbox-refresh__intro h1 { font-size: clamp(2rem, 3.2vw, 3.7rem); line-height: 1.05; letter-spacing: -.055em; margin: 0; }
+.sandbox-refresh__intro em { font-style: normal; color: var(--acc); }
+.sandbox-refresh__intro p { font-size: 1rem; color: #b7c2b7; margin: .45rem 0 0; }
+
+.ide > main {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(.75rem, 1.2vw, 1.6rem);
+  padding: 0 0 2rem;
+}
+.ide .painel { min-width: 0; padding: clamp(.8rem, 1.25vw, 1.65rem); scroll-margin-block-start: .75rem; }
+.ide .painel h2 { font: 650 clamp(1.15rem, 1.35vw, 1.65rem)/1.2 var(--font); text-transform: none; letter-spacing: -.025em; color: var(--txt); margin: 0 0 .8rem; }
+.ide .ide-dica { color: #b2beb3; margin: -.4rem 0 .9rem; font-size: .9rem; }
+.ide label { color: #adbaaf; flex-wrap: wrap; max-width: 100%; }
+.ide .linha { min-width: 0; max-width: 100%; }
+.ide .painel select { max-width: 100%; min-width: 0; }
+.ide :is(.linha, .termbar, .abas-inferiores-arena, .camp-actions) button, .ide .linha select, .ide-tools button { min-height: 2.6rem; }
+.ide :is(.biblioteca-filtro, .biblioteca-programa) { display: grid; gap: .25rem; flex: 1 1 12rem; min-width: 0; }
+.ide .biblioteca-filtro select { width: 100%; }
+.ide .info { overflow-wrap: anywhere; }
+.ide #editor { font-size: 1rem; }
+.ide #editor > textarea { display: block; width: 100%; height: 100%; padding: .8rem; border: 0; resize: none; font: 1rem/1.55 var(--font-mono); }
+.ide #terminal, .ide #tabela table { font-size: .875rem; }
+.ide .termbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: 1rem 0 .5rem; }
+.ide .termbar h2 { margin: 0; }
+.ide #palco { height: auto; min-height: 0; max-height: max(21rem, 65vh); aspect-ratio: 3 / 2; }
+.ide #cv { object-fit: contain; background: #28332e; }
+.ide .abas-inferiores-arena button, .ide .telemetria-live dd { font-size: .9375rem; }
+.ide .monitor-robo-valor small, .ide .monitor-robo-nota, .ide .telemetria-live dt { font-size: .8125rem; }
+.ide .monitor-robo-valor strong { font-size: 1rem; }
+
+.ide .hud-campanha {
+  position: static;
+  transform: none;
+  min-width: 0;
+  width: var(--module-width);
+  margin: .8rem auto;
+  padding: .65rem 1rem;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  border-left: .25rem solid var(--acc);
+}
+.ide .hud-left, .ide .hud-right { flex-wrap: wrap; min-width: 0; }
+.ide .hud-meta, .ide .hud-badge { font-size: .875rem; }
+.ide .hud-left strong { font-size: 1.1rem; }
+.ide .missao-narrativa { color: #b6c1b8; margin: 0 0 .6rem; font-size: 1rem; }
+.ide .lobby-card { width: min(70rem, 100%); }
+.ide .lobby-campanha { padding: var(--module-gutter); }
+.ide .camp-card-desc, .ide .camp-dialogo { font-size: 1rem; }
+.ide .camp-card-meta { font-size: .875rem; }
+
+@media (max-width: 62rem) {
+  .ide > main { grid-template-columns: minmax(0, 1fr); }
+  .ide-atalhos { display: flex; gap: 1.5rem; margin-block-end: .75rem; border-block: 1px solid var(--borda); }
+  .ide-atalhos a { color: var(--acc); }
+}
+@media (max-width: 42rem) {
+  .ide { --editor-h: clamp(16rem, 45vh, 28rem); }
+  .ide-header { gap: .2rem .8rem; }
+  .ide-brand img { width: 5.25rem; height: 2.9rem; }
+  .ide-nav { margin-inline-start: auto; gap: .75rem; font-size: .875rem; }
+  .ide-tools { width: 100%; margin: 0; padding-bottom: .3rem; }
+  .ide :is(.linha, .termbar, .abas-inferiores-arena, .camp-actions) button, .ide .linha select { min-height: 2.75rem; }
+  .ide .hud-campanha { padding: .6rem; }
+  .ide .lobby-header, .ide .lobby-header-actions { flex-wrap: wrap; }
+}

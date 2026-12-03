@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campanha — Academia jacarEV3</title>
 <link rel="stylesheet" href="../src/css/tokens.css">
-<link rel="stylesheet" href="../src/css/site-chrome.css">
 <link rel="stylesheet" href="../src/css/base.css">
 <link rel="stylesheet" href="../src/css/campanha.css">
-<link rel="stylesheet" href="../src/css/campaign-page.css">
+<link rel="stylesheet" href="../src/css/campaign-page.css?v=28623ec02e">
 <style>
   .erro-load { color: #f85149; padding: 16px; }
 </style>
+<link rel="stylesheet" href="../src/css/modulos.css?v=53da258f3b">
 </head>
 <body class="campaign-body">
 <main class="campaign-page">
@@ -98,7 +98,7 @@
 
     <footer class="campaign-footer">
       <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"/></svg>voltar para o início</a>
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12ZM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>aprenda fazendo · missão 01 de 04</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12ZM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>trilha de aprendizagem</span>
       <span class="campaign-footer__code">OBR / OPEN LAB / 03</span>
     </footer>
   </section>
@@ -221,13 +221,18 @@ function renderLista() {
     const info = s.missoes[m.id] || {};
     const n = Math.min(Campanha.CRITERIOS_ESTRELAS.length, info.estrelas || 0);
     const li = document.createElement('li');
-    li.className = 'camp-missao ' + st;
-    li.dataset.id = m.id;
-    li.innerHTML =
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'camp-missao ' + st;
+    button.disabled = st === 'bloqueada';
+    button.setAttribute('aria-pressed', 'false');
+    button.dataset.id = m.id;
+    button.innerHTML =
       '<span class="camp-missao-ordem">' + m.ordem + '</span>' +
       '<span class="camp-missao-titulo">' + m.titulo + '</span>' +
       '<span class="camp-missao-st">' + (st === 'bloqueada' ? '🔒' : (n ? n + '/3 ★ · Rank ' + (info.rank || '—') : '—')) + '</span>';
-    if (st !== 'bloqueada') li.onclick = () => selecionar(m.id);
+    button.onclick = () => selecionar(m.id);
+    li.appendChild(button);
     ul.appendChild(li);
   }
 }
@@ -237,7 +242,9 @@ function selecionar(id) {
   if (!m) return;
   missaoSelecionada = m;
   document.querySelectorAll('.camp-missao').forEach((el) => {
-    el.classList.toggle('selecionada', el.dataset.id === id);
+    const selected = el.dataset.id === id;
+    el.classList.toggle('selecionada', selected);
+    el.setAttribute('aria-pressed', String(selected));
   });
   const intro = (m.narrativa?.intro || []).map((d) =>
     '<p><strong>' + d.personagem + ':</strong> ' + d.texto + '</p>').join('');
