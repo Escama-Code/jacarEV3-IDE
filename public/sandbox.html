@@ -80,7 +80,7 @@
   }
 </style>
 <link rel="stylesheet" href="../src/css/sandbox-refresh.css?v=eea683105f">
-<link rel="stylesheet" href="../src/css/modulos.css?v=eb50e74fa7">
+<link rel="stylesheet" href="../src/css/modulos.css?v=da7dffcba5">
 </head>
 <body class="ide sandbox-refresh">
 
@@ -172,6 +172,11 @@
     <span id="gpStatus" class="info" title="Controle USB/Bluetooth">controle: —</span>
   </div>
 </header>
+<section class="sandbox-refresh__intro" aria-labelledby="sandbox-heading">
+  <div><h1 id="sandbox-heading">Sandbox <em>em movimento.</em></h1><p>Escreva Python, escolha um cenário e acompanhe o comportamento do robô na arena virtual.</p></div>
+</section>
+
+<main>
 <div class="barra-paineis" role="group" aria-label="Visibilidade dos painéis">
   <button type="button" id="alternar-editor" aria-label="Editor" aria-controls="painel-codigo" aria-pressed="true" aria-keyshortcuts="Alt+Shift+E" title="Ocultar editor (Alt+Shift+E)">
     <svg class="icone-editor" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
@@ -183,11 +188,6 @@
     <span>Arena</span>
   </button>
 </div>
-<section class="sandbox-refresh__intro" aria-labelledby="sandbox-heading">
-  <div><h1 id="sandbox-heading">Sandbox <em>em movimento.</em></h1><p>Escreva Python, escolha um cenário e acompanhe o comportamento do robô na arena virtual.</p></div>
-</section>
-
-<main>
 <section class="painel painel-codigo" id="painel-codigo" tabindex="-1">
     <h2>Editor Python</h2>
     <p class="ide-dica">Digite <kbd>robo.</kbd> ou <kbd>p.</kbd> para ver os comandos disponíveis.</p>

@@ -118,9 +118,10 @@
 /* Durante a execução, o palco e os controles de reprodução ocupam a área central. */
 /* A barra permanece acessível quando a navegação recolhe ou a página rola. */
 .barra-paineis {
+  grid-column: 1 / -1;
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; gap: .25rem;
-  padding: .25rem var(--module-gutter);
+  padding: .25rem clamp(.8rem, 1.25vw, 1.65rem);
   background: var(--header); border-bottom: 1px solid var(--borda);
 }
 body.ide .barra-paineis button {
@@ -146,7 +147,7 @@ body.ide .barra-paineis button:is(:hover, :focus-visible) { color: var(--acc); b
 .foco-simulacao > :is(.ide-header, .sandbox-refresh__intro, .hud-campanha) { display: none !important; }
 .ide.foco-simulacao > main {
   width: min(var(--module-width), 96rem);
-  min-height: calc(100svh - 3.1rem);
+  min-height: 100svh;
   padding-block: .75rem;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
